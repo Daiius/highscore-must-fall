@@ -48,6 +48,7 @@
 | [prd/06-analysis.md](./prd/06-analysis.md) | MVP 記述分析 / Phase2 相関分析 |
 | [prd/07-roadmap.md](./prd/07-roadmap.md) | フェーズ分け |
 | [prd/08-catalog-lifecycle.md](./prd/08-catalog-lifecycle.md) | カタログの verify 手続き / evidence / 孤児掃除 / 管理 UI のスコープ / bot 誤読への対処 |
+| [prd/09-postgres.md](./prd/09-postgres.md) | MySQL → Postgres 18 への移行（設計・下書き）/ 型 / 日時の列ごとの解釈 / データ移行 / 切り替え |
 
 > 仕様策定の経緯（grill ログ）: [`prd/_grilling/decisions.md`](./prd/_grilling/decisions.md)
 
