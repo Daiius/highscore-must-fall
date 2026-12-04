@@ -16,7 +16,7 @@
 [ ユーザー自前 LLM / ファイル / (将来)MCP・API / スクショ自動解析 ]
                      │  すべて同じ正規スキーマ(shared)に収束
                      ▼
-   web (UI) ──HTTP/RPC──> server (Hono) ──> database (Drizzle/MySQL)
+   web (UI) ──HTTP/RPC──> server (Hono) ──> database (Drizzle/Postgres)
                               │  ▲              └─> BlobStore（S3 互換: 本番 R2 / 開発 SeaweedFS）
                               │  │ outbound polling（claim/complete）
                               ▼  │
@@ -28,7 +28,7 @@
 | 領域 | 採用 | 備考 |
 |---|---|---|
 | 言語 | TypeScript（ESM, strict） | 全パッケージ共通。`tsconfig.base.json` を extends |
-| DB | **MySQL 8.4** | self-host 環境あり |
+| DB | **Postgres 18**（[09](./09-postgres.md)。本番は切り替えまで MySQL） | self-host 環境あり（ほかのプロジェクトと同じインスタンスに同居） |
 | ORM | **Drizzle ORM 1.0 RC** | 最新 RC を catalog で exact pin（→ §6） |
 | API | **Hono（Hono RPC）** | 型安全な RPC で web と server を接続 |
 | 認証 | **better-auth**（Google OAuth） | [05](./05-auth-and-privacy.md) |
@@ -99,10 +99,14 @@ shared  ← database ← server ← (worker)
 | `pnpm dev:remote` | 同上 ＋ `.env.remote`（リモート dev 公開。→ §5.2） |
 | `pnpm typecheck` | 全パッケージ `tsc --noEmit` |
 | `pnpm check` / `lint` / `format` | Biome |
-| `pnpm test` | Vitest |
+| `pnpm test` | Vitest（DB 無し） |
+| `pnpm test:db` | Vitest（実 Postgres。server コンテナの中で。[09](./09-postgres.md) §8.2） |
+| `pnpm db:provision` | DATABASE とロールの用意（superuser・冪等。[09](./09-postgres.md) §2.1） |
 | `pnpm db:migrate` / `db:seed` | Drizzle マイグレーション / 初期 seed |
 
 - 環境変数の実体（`.env*`）は**コミットしない**。雛形 `.env.database.example` 等を各自コピーして使う。
+- DB は Postgres 18（volume `pg-data`）。初回は server コンテナで `pnpm db:provision` → `pnpm db:migrate` → `pnpm db:seed`。
+  MySQL の頃の volume（`db-data`）は、データ移行の練習用の `db-mysql`（profile `mysql`）だけが読む（[09](./09-postgres.md) §8.1）。
 
 ### 5.1 同一オリジン配信（dev / 本番で共通の規約）
 
@@ -181,7 +185,7 @@ interface BlobStore {
 
 ## 9. デプロイ姿勢
 
-- **self-host で開始**（MySQL・server・web）。画像は **Cloudflare R2**（S3 アダプタ。§7）。
+- **self-host で開始**（DB・server・web）。画像は **Cloudflare R2**（S3 アダプタ。§7）。
   アクセス増に応じて Cloudflare / Vercel 等への移行を検討。
 - 公開配置の前提: HTTPS / シークレット管理 / CORS /（将来）レート制限（[05](./05-auth-and-privacy.md)）。
 - **本番・開発環境の具体情報（ドメイン/TLS/リバプロ/接続先/シークレット）は公開リポジトリに含めない**。
@@ -189,7 +193,8 @@ interface BlobStore {
 
 ### 9.1 マイグレーションと seed は本番イメージに同梱する
 
-**適用エントリ（`migrate` / `seed`）を server の本番イメージに入れ、使い捨てコンテナとして実行する。**
+**適用エントリ（`provision` / `migrate` / `seed`）を server の本番イメージに入れ、使い捨てコンテナとして実行する。**
+`provision` は superuser、`migrate` / `seed` は管理ロールで流す（常駐の server は DML だけの server ロール。[09](./09-postgres.md) §2）。
 
 - **同梱する理由は、ポートを開けずに済むことではない。**
   → **適用する SQL / カタログとコードのバージョンが、構造的に一致する。**
@@ -202,8 +207,8 @@ interface BlobStore {
 - ⚠ **起動時の自動マイグレーションにはしない。** 失敗時の挙動と、将来インスタンスを増やしたときの
   競合が読めなくなる。**明示的な一手として残す**（compose の `profiles` で通常 `up` から外す）。
 - ⚠ **ロールバックは存在しない。** drizzle に down migration は無く、これは適用方式と無関係。
-  戻すときは逆 SQL を手で流し、`__drizzle_migrations` の行を消す（DB コンテナには shell と
-  mysql クライアントがある）。
+  戻すときは逆 SQL を手で流し、`drizzle.__drizzle_migrations` の行を消す（DB コンテナには shell と
+  psql がある）。Postgres は DDL もトランザクションに入るので、**途中で失敗したマイグレーションは丸ごと戻る**。
 - エントリは **`database` パッケージに置く**（`migrate.ts` はパッケージルート直下。`migrationsFolder` を
   ファイル相対で解くため、`src/` に置くと dev とバンドル後で `./drizzle` の位置がずれる）。
   バンドルは `packages/database/esbuild.config.ts`、runtime への配置は `packages/server/Dockerfile.prod`。

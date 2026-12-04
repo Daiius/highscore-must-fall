@@ -1,6 +1,6 @@
 # 03. データモデル
 
-本章は正規スキーマ（`shared`）と DB スキーマ（`database` / Drizzle + MySQL 8.4）を定める。
+本章は正規スキーマ（`shared`）と DB スキーマ（`database` / Drizzle + Postgres 18。型の対応は [09](./09-postgres.md) §3）を定める。
 ドメイン事実は [01](./01-game-domain.md)、投入時の検証フローは [04](./04-ingestion.md) を参照。
 
 > 表記は概念設計。実際の型・制約は Drizzle 実装時に確定する（カラム名・enum 値は本章を正とする）。
@@ -53,7 +53,7 @@ RewardEntry { name: string, count: int, points: int }
 | `catalog_alias` | 別名→正規エントリの対応（マージ用） | ✕ |
 | `run_image` | スクショ証跡（BlobStore キー参照） | ○ |
 | `analysis_job` | スクショ自動解析のジョブ状態（run と 1:1。[04](./04-ingestion.md) §9） | ○ |
-| （認証テーブル） | better-auth が管理（user/session/account 等）。`user` に `role` を追加（[05](./05-auth-and-privacy.md) §6） | — |
+| （認証テーブル） | better-auth が管理（users/session/account 等。`user` は Postgres の予約語なので表名は `users`）。`users` に `role` を追加（[05](./05-auth-and-privacy.md) §6） | — |
 
 > **原則**: 全トップレベルの**ユーザーデータ**テーブルに `owner_id`（= 認証済みユーザー ID）を持たせ、
 > 複合インデックスの**先頭**に置く。アプリ層は必ず `owner_id` を条件に含める（他ユーザーのデータに触れない）。
@@ -68,7 +68,7 @@ RewardEntry { name: string, count: int, points: int }
 | `id` | string(PK) | cuid/uuid |
 | `owner_id` | string(FK user) | 索引先頭 |
 | `game` | string | 既定 "UTOPIA MUST FALL" |
-| `played_at` | datetime | 既定=投入時刻、手動上書き可（スクショに日付なし） |
+| `played_at` | timestamptz | 既定=投入時刻、手動上書き可（スクショに日付なし） |
 | `status` | enum(`draft`,`confirmed`) | 部分ドラフト許容（[04](./04-ingestion.md)）。自動解析の「解析中/失敗」は `analysis_job` 側に持ち、ここは拡張しない（§3.8） |
 | `source` | enum(`file_import`,`paste`,`mcp`,`api`,`screenshot_auto`) | 来歴 |
 | `schema_version` | string | |
@@ -78,7 +78,7 @@ RewardEntry { name: string, count: int, points: int }
 | `nukes_launched` | int | |
 | `apocalypse_bonus` | int | |
 | `reroll_count` | int | 非正規化（高速分析用。`upgrade_entry` から導出可能だが冗長保持） |
-| `created_at` / `updated_at` | datetime | |
+| `created_at` / `updated_at` | timestamptz | |
 
 インデックス: `(owner_id, played_at)` / `(owner_id, final_score)` / `(owner_id, status)`。
 
@@ -132,7 +132,7 @@ RewardEntry { name: string, count: int, points: int }
 | `display_name` | string | 表示名 |
 | `verified` | bool | 既定 false（unverified で自動登録）。**seed の `evidence` の投影**（下記） |
 | `first_seen_run_id` | string? | 初出 run。管理 UI から「その名前が初めて出た run の画像」へ辿るために読む |
-| `created_at` | datetime | |
+| `created_at` | timestamptz | |
 
 > リッチ属性（カテゴリ・色・レアリティ）は Phase2（[06](./06-analysis.md)）。
 >
@@ -169,7 +169,7 @@ RewardEntry { name: string, count: int, points: int }
 | `content_type` | string | png/jpeg/webp |
 | `byte_size` | int | |
 | `width` / `height` | int? | 任意 |
-| `created_at` | datetime | |
+| `created_at` | timestamptz | |
 
 - バリデーション: **1 run 最大5枚・同一 section 複数可**（2026-07-06 緩和。[04](./04-ingestion.md) §7）、
   1枚 ≤ 10MB、保存時に EXIF 除去。配信は認証エンドポイント経由のみ（[02](./02-architecture.md) §7・[04](./04-ingestion.md)）。
@@ -184,9 +184,9 @@ RewardEntry { name: string, count: int, points: int }
 | `status` | enum(`queued`,`running`,`succeeded`,`failed`) | run.status とは独立（draft/confirmed は拡張しない） |
 | `attempt_count` | int | 再解析（人間起点の再キュー）で増える |
 | `last_error` | text? | failed の原因（UI 表示用） |
-| `leased_until` | datetime? | claim 時に設定。超過は failed 落とし（自動再キューしない） |
+| `leased_until` | timestamptz? | claim 時に設定。超過は failed 落とし（自動再キューしない） |
 | `llm_model` | string? | 直近の実行モデル |
-| `created_at` / `updated_at` | datetime | |
+| `created_at` / `updated_at` | timestamptz | |
 
 インデックス: `(status, created_at)`（worker の claim 用）/ `(owner_id, status)`。
 
@@ -214,7 +214,7 @@ RewardEntry { name: string, count: int, points: int }
 
 ## 6. パフォーマンス原則
 
-- 規模感: 通常1ユーザー内・最大 ~1万 run（≈ upgrade 19万行 / reward 13万行）。MySQL 8.4 には十分小さい。
+- 規模感: 通常1ユーザー内・最大 ~1万 run（≈ upgrade 19万行 / reward 13万行）。Postgres には十分小さい。
 - **事前集計テーブルは作らない**。素のクエリで実装し、実測で遅いクエリが出たら初めて導入。
 - 分析クエリ主役: `upgrade_entry` を `upgrade_catalog_id × week_index` で grouping し `run.final_score` と相関（[06](./06-analysis.md)）。
-- (オプション) 頻出する `raw_payload` 内項目は MySQL の**生成カラム**で昇格してインデックス可能にする（migration 最小）。
+- (オプション) 頻出する `raw_payload` 内項目は**生成カラム**（または `jsonb` の式インデックス）で昇格してインデックス可能にする（migration 最小）。
