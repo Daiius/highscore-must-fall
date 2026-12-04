@@ -19,7 +19,7 @@ await build({
   // external にして、ランタイム側で linux/amd64 向けに実体を導入する（Dockerfile.prod）。
   external: ['sharp'],
   // ESM 出力に require / __dirname / __filename を用意する。
-  // バンドルに含まれる CJS 依存（mysql2 等）が実行時にこれらを参照するため必須。
+  // バンドルに含まれる CJS 依存（pg 等）が実行時にこれらを参照するため必須。
   banner: {
     js: [
       "import { createRequire } from 'module'",

@@ -24,7 +24,7 @@ import { countRerolls, withDeadlockRetry, writeRunChildren } from './runs'
 
 /** claim 後の処理期限。超過は failed 落とし（自動再キューしない。prd/04 §9.5）。 */
 const LEASE_MINUTES = 30
-/** last_error の格納上限（MySQL TEXT 65535 バイトに収める・UI 表示にも十分）。 */
+/** last_error の格納上限（shared の TEXT の上限 65535 バイトに揃える・UI 表示にも十分）。 */
 const LAST_ERROR_MAX_CHARS = 4000
 
 export type AnalysisJobStatus = 'queued' | 'running' | 'succeeded' | 'failed'
@@ -183,7 +183,7 @@ export async function getJobImage(runId: string, imageId: string, attempt: numbe
  * `attempt` を照合し、古い試行の遅延エラー報告で新しい試行を failed にしない。
  */
 export async function failJob(runId: string, message: string, attempt: number): Promise<boolean> {
-  const [header] = await db
+  const result = await db
     .update(analysisJob)
     .set({ status: 'failed', lastError: truncateError(message), leasedUntil: null })
     .where(
@@ -194,7 +194,7 @@ export async function failJob(runId: string, message: string, attempt: number): 
         gt(analysisJob.leasedUntil, new Date()), // lease 超過の stale worker の報告は無視。
       ),
     )
-  return header.affectedRows > 0
+  return (result.rowCount ?? 0) > 0
 }
 
 // --- worker: complete（解析結果の反映 + 自動確定ゲート）--------------------------------
@@ -355,7 +355,8 @@ export async function completeJob(
       await tx
         .insert(runPayload)
         .values({ runId, ownerId, rawPayload: record, llmModel })
-        .onDuplicateKeyUpdate({
+        .onConflictDoUpdate({
+          target: runPayload.runId,
           set: { rawPayload: record, llmModel: llmModel ?? null },
         })
 

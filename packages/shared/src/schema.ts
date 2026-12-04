@@ -10,12 +10,13 @@ import { SCHEMA_VERSION } from './version'
  * DB 側の格納可能範囲を contract に反映する上限。
  * shared で有効でも DB カラムをはみ出す値は保存時に 500/切り詰めになるため、
  * 検証層（保存前・全ルート共通）でここに収める（prd/03 §1・§3・prd/04 §4）。
- *   - INT カラム（days_survived 等・count・points）: MySQL 符号付き INT の最大値。
+ * 値は MySQL の頃の型に合わせて決めたもの。Postgres の型はどれもこれより広いが、契約を変えないため値は保つ（prd/09 §3.7）。
+ *   - INT カラム（days_survived 等・count・points）: 符号付き 32 bit 整数（Postgres の integer）の最大値。
  *   - 名前・game（varchar(191)）: 191 文字。名前は正規化後の長さで判定する。
  */
 const INT32_MAX = 2_147_483_647
 const VARCHAR_MAX = 191
-/** MySQL TEXT の格納上限（バイト）。flavor_text 等の TEXT カラム用。 */
+/** TEXT カラム（flavor_text 等）の上限（バイト）。MySQL TEXT の上限を契約として保つ（prd/09 §3.7）。 */
 const TEXT_MAX_BYTES = 65_535
 
 /** 文字列の UTF-8 バイト長。TextEncoder は Node/ブラウザ共通（Buffer 非依存で shared に置ける）。 */
@@ -43,8 +44,8 @@ const catalogName = z
   })
 
 /**
- * MySQL DATETIME に格納する ISO 日時（offset 付き）。
- * DATETIME の表現範囲は西暦 1000–9999。ISO として妥当でもこの範囲外だと保存時 500 になるため、
+ * DB（timestamptz）に格納する ISO 日時（offset 付き）。
+ * 範囲は西暦 1000–9999（MySQL DATETIME の頃の範囲を契約として保つ。timestamptz はこれより広い。prd/09 §3.7）。
  * オフセット適用後の UTC 年が範囲内であることを contract で保証する（prd/03 §3.1・prd/04 §4）。
  */
 export const StoredDatetimeSchema = z.iso.datetime({ offset: true }).refine(
@@ -52,7 +53,7 @@ export const StoredDatetimeSchema = z.iso.datetime({ offset: true }).refine(
     const year = new Date(s).getUTCFullYear()
     return year >= 1000 && year <= 9999
   },
-  { message: 'MySQL DATETIME の範囲（西暦 1000–9999）を超えています' },
+  { message: '保存できる日時の範囲（西暦 1000–9999）を超えています' },
 )
 
 /** 履歴エントリの種別。第3種は存在しない（prd/01 §3.1）。 */
@@ -88,7 +89,7 @@ export const UpgradeHistoryEntrySchema = z.discriminatedUnion('entry_type', [
     week_index: positiveInt,
     order_in_week: positiveInt,
     // verbatim 保存（証跡・集計対象外）。前後空白も保持し、変換しない。空白のみは拒否。
-    // 保存先は MySQL TEXT（65535 バイト）。上限超過は保存時 500 になるため contract で弾く。
+    // 上限は 65535 バイト（MySQL TEXT の頃の値を契約として保つ。prd/09 §3.7）。contract で弾く。
     flavor_text: z
       .string()
       .refine((v) => v.trim().length > 0, { message: 'flavor_text が空白のみです' })

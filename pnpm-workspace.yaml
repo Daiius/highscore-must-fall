@@ -31,6 +31,10 @@ catalog:
   drizzle-orm: 1.0.0-rc.3
   drizzle-kit: 1.0.0-rc.3
   drizzle-zod: ^0.8.3
+  # Postgres のドライバ（prd/09 §2）。
+  pg: ^8.23.1
+  "@types/pg": ^8.23.1
+  # MySQL からのデータ移行（prd/09 §6）が済むまでだけ残す（§9 の 5 で外す）。
   mysql2: ^3.24.6
 
   # --- Front (web) ---

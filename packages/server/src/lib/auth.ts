@@ -54,13 +54,16 @@ export const auth = betterAuth({
   ),
 
   database: drizzleAdapter(db, {
-    provider: 'mysql',
-    schema: { user, session, account, verification },
+    provider: 'pg',
+    // キーは better-auth のモデル名（user は modelName: 'users'）。
+    schema: { users: user, session, account, verification },
   }),
 
   // user.role（機能ゲート。prd/05 §6）をセッションに載せる。input: false で
   // サインアップ入力からの自己申告を禁止する（付与は DB 直接更新のみ）。
+  // 表名は `users`（`user` は Postgres の予約語。schema の TS 名は `user` のまま。prd/09 §3.2）。
   user: {
+    modelName: 'users',
     additionalFields: {
       role: {
         type: ['user', 'admin'] as string[],

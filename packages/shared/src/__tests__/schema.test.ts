@@ -69,7 +69,7 @@ describe('RunRecordSchema', () => {
     expect(RunRecordSchema.safeParse(bad).success).toBe(false)
   })
 
-  it('played_at は ISO(offset) を受理し、MySQL DATETIME 範囲外は error', () => {
+  it('played_at は ISO(offset) を受理し、西暦 1000–9999 の範囲外は error', () => {
     const input = sampleRun()
     expect(
       RunRecordSchema.safeParse({ ...input, played_at: '2026-07-03T02:00:00+09:00' }).success,
@@ -134,7 +134,7 @@ describe('UpgradeHistoryEntrySchema', () => {
     expect(parsed.entry_type === 'reroll' && parsed.flavor_text).toBe(raw)
   })
 
-  it('flavor_text が MySQL TEXT 上限(65535 バイト)を超えると error', () => {
+  it('flavor_text が TEXT の上限(65535 バイト)を超えると error', () => {
     const bad = UpgradeHistoryEntrySchema.safeParse({
       entry_type: 'reroll',
       week_index: 2,

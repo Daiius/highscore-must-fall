@@ -5,24 +5,27 @@
   "type": "module",
   "description": "Drizzle スキーマ・マイグレーション・DB クライアント・seed。",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./connection": "./src/connection.ts",
+    "./provision": "./src/provision.ts"
   },
   "scripts": {
     "build": "tsx esbuild.config.ts",
     "typecheck": "tsc --noEmit",
+    "provision": "tsx provision.ts",
     "migrate": "tsx migrate.ts",
     "generate": "drizzle-kit generate",
-    "push": "drizzle-kit push",
     "seed": "tsx src/seed.ts"
   },
   "dependencies": {
     "drizzle-orm": "catalog:",
     "drizzle-zod": "catalog:",
-    "mysql2": "catalog:",
+    "pg": "catalog:",
     "shared": "workspace:*"
   },
   "devDependencies": {
     "@types/node": "catalog:",
+    "@types/pg": "catalog:",
     "drizzle-kit": "catalog:",
     "esbuild": "catalog:",
     "tsx": "catalog:",

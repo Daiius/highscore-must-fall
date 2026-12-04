@@ -44,8 +44,10 @@ export async function getAnalysisSummary(ownerId: string) {
     db
       .select({
         count: count(),
-        best: sql<number>`max(${run.finalScore})`,
-        avg: sql<number>`round(avg(${run.finalScore}))`,
+        // node-postgres は numeric（avg / round）を文字列で返すので数値に直す（prd/09 §3.6）。
+        // 確定 run が 0 件なら null のまま（mapWith は null を通す）。
+        best: sql<number | null>`max(${run.finalScore})`.mapWith(Number),
+        avg: sql<number | null>`round(avg(${run.finalScore}))`.mapWith(Number),
       })
       .from(run)
       .where(confirmedRun),

@@ -213,9 +213,9 @@ export async function deleteRun(ownerId: string, id: string): Promise<boolean> {
       .where(and(eq(runImage.runId, id), eq(runImage.ownerId, ownerId)))
   ).map((r) => r.storageKey)
 
-  // drizzle(mysql2) の delete は [ResultSetHeader, FieldPacket[]] を返す。
-  const [header] = await db.delete(run).where(and(eq(run.id, id), eq(run.ownerId, ownerId)))
-  if (header.affectedRows === 0) return false
+  // drizzle(node-postgres) の delete は QueryResult を返す（件数は rowCount）。
+  const result = await db.delete(run).where(and(eq(run.id, id), eq(run.ownerId, ownerId)))
+  if (!result.rowCount) return false
 
   // 失敗しても run 削除は成立させる（孤児 blob は無害・後から掃除可能。逆に blob を先に消すと
   // DB 失敗時に「実体の無い画像メタ」が残り配信が壊れる）。
