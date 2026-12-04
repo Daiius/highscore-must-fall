@@ -173,7 +173,7 @@ CHECK（`upgrade_entry_type_target_chk`・`catalog_alias_kind_target_chk`）。
 | `database/drizzle.config.ts` | dialect を `postgresql` に |
 | `database/provision.ts`（新規） | §2.1 |
 | `server/src/lib/auth.ts` | `provider: 'pg'`、`user` の `modelName: 'users'` |
-| `server/src/lib/runs.ts` | カタログの insert-or-get を `onConflictDoNothing`（または `DoUpdate` + `returning`）に。`withDeadlockRetry` を §5.1 のとおりに |
+| `server/src/lib/runs.ts` | カタログの insert-or-get を `onConflictDoNothing`（または `DoUpdate` + `returning`）に。`run_payload` の upsert を `onConflictDoUpdate` に。`withDeadlockRetry` を §5.1 のとおりに |
 | `server/src/lib/analysis-jobs.ts` | `affectedRows` → `rowCount`。`run_payload` の upsert を `onConflictDoUpdate` に |
 | `server/src/lib/catalog-admin.ts` | `affectedRows()` を `rowCount` に。別名の upsert を `onConflictDoUpdate`（`target` は `(catalog_kind, alias_key)`） |
 | `server/src/lib/run-queries.ts` | delete の `affectedRows` → `rowCount` |
@@ -338,7 +338,8 @@ girls-side の記録（§7.4）にならい、**追従を版の固定（pin）�
 3. **データ移行エントリ**（§6）。2 の上に積む。dev で練習する。**切り替えまでマージしない**
 4. 本番の切り替え（§7。PR ではなく作業）。ここで 2 と 3 をマージする
 5. **後片付け**（切り替えの 1 週間後）: 移行エントリと MySQL のドライバ（`mysql2`）・dev の `db-mysql`・本番の env の `DB_HOST` / `MYSQL_*` を外す。
-   ほかの章（[02](./02-architecture.md)・[03](./03-data-model.md) など）の MySQL の記述は 2 で書き換える
+   ほかの章（[02](./02-architecture.md)・[03](./03-data-model.md) など）の MySQL の記述は 2 で書き換える。
+   AGENTS.md と `.claude/rules/database.md` に足した「足すだけ・先に流す」の例外（本章 §7 への参照）もここで消す（本番の DB が MySQL のあいだだけ正しいため）
 
 ## 10. 未決
 
