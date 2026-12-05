@@ -1,7 +1,7 @@
 # 09. Postgres への移行
 
 本章は、DB を MySQL から **Postgres 18** へ移す設計を定める。
-**状態**（2026-12-05）: 🛠 **移行本体（§9 の 2）を実装中**（dev は Postgres で動く）。データ移行エントリ（§9 の 3）と本番の切り替えはこれから。
+**状態**（2026-12-05）: 🛠 **移行本体（§9 の 2・#60）とデータ移行エントリ（§9 の 3）を実装済み・切り替え待ち**（dev は Postgres で動き、dev の旧 MySQL から移す練習も済んだ）。本番の切り替え（§7）はこれから。
 
 所有者の別のプロジェクト 2 つ（seseraki・girls-side-analysis）で、同じ構成（drizzle-orm 1.0 RC・better-auth・node-postgres・Postgres 18）を
 すでに移している。そこで確かめた事実と踏んだ罠を前提にする。ただし**このリポジトリの形に当てはまるかは、実 DB のテストで確かめ直す**（§8）。
@@ -253,9 +253,10 @@ VPS の上で MySQL から読み、Postgres へ書く。そのイメージだけ
 - 🔒 「どう入ったか」は**列ごとに `plan.ts` に宣言**し、宣言の無い日時の列があれば止める（表を足したときに黙って片方の読み方に落ちないように）
 - 🔴 **MySQL の読み取り接続は、最初の SELECT より前にセッションを UTC（`time_zone = '+00:00'`）に固定する。** 固定した後に `@@session.time_zone` を読み返し、
   UTC でなければ**何も書かずに中止する**（seseraki・girls-side と同じ）
-- 9 時間を足す列の検査: 移行の後、`users.created_at` が最初の `run.created_at` より前にあること・`account.updated_at` が直近のログインの時刻（所有者が覚えている範囲）と合うことを見る
+- 9 時間を足す列の検査: 移行は「どの run も持ち主の `users.created_at` より後に作られている」ことを確かめ、崩れていれば確定しない（1 秒の幅を許す。`run.created_at` は秒の精度）。
+  あわせて日時の列ごとの最小・最大を出力するので、人の目でも見る。そのうえで移行の後、`users.created_at` が最初の `run.created_at` より前にあること・`account.updated_at` が直近のログインの時刻（所有者が覚えている範囲）と合うことを見る
 - ⚠ 前提は「本番の MySQL のセッションの時刻帯が、書かれた期間ずっと JST だった」こと。移行の dry-run の前に `@@global.time_zone` を記録しておく
-- そのほか: `json` → `jsonb`（文字列のまま受けて渡す）・enum → `text`・`tinyint(1)` → `boolean`
+- そのほか: `json` → `jsonb`（mysql2 の `jsonStrings` で文字列のまま受け、JSON として読めることだけを確かめて渡す）・enum → `text`・`tinyint(1)` → `boolean`
 - 🔒 **全体を 1 つのトランザクションで入れる。** 途中で失敗したら Postgres は空のまま
 
 ### 6.4 検査（既定 dry-run）
@@ -336,6 +337,18 @@ girls-side の記録（§7.4）にならい、**追従を版の固定（pin）�
     - ✅ 2026-12-05: 同じ未知の名前の同時保存・マージと保存の同時実行・ジョブの同時 claim の 3 つ。それぞれ
       「カタログの `onConflictDoNothing` を外す」「既知名の探索の `FOR UPDATE` を外す」「claim の `FOR UPDATE SKIP LOCKED` を外す」変異で、狙ったテストだけが落ちることを確かめた
   - データ移行の書き込み・違反の列挙・件数の照合・日時の列ごとの解釈（§6。MySQL 無しに行を注入する）
+
+### 8.3 データ移行の練習（2026-12-05・dev）
+
+dev の旧 MySQL（`db-mysql`・volume `db-data`。`@@global.time_zone` = `SYSTEM`・`@@system_time_zone` = `JST`。本番と同じ）から、使い捨ての DATABASE へ
+provision → migrate → 移行の dry-run → apply → 二重実行 → seed の順に流した。
+
+- dry-run と apply: 違反 0 件・全表の件数が一致（users 1・account 1・run 2・upgrade_catalog 69・reward_catalog 30・run_payload 2・upgrade_entry 4・reward_entry 2）
+- 9 時間の扱い: 足した後の `users.created_at`（11:19:07Z）は、DB の既定値で入った seed のカタログの `created_at`（11:18:58Z）の 9 秒後で、
+  「seed を流してからログインした」順序と合う（足さなければ seed より前の 02:19Z になる）。`run.played_at`（アプリが書いた DATETIME）と
+  `run.created_at`（DB の既定値）も一致した
+- 2 回目は「移行先が空ではない」で何も書かずに止まった。seed は移した後のカタログに冪等に当たり、MySQL に無かった名前だけを足した
+- 本番イメージに入るバンドル（`dist/migrate-from-mysql.js`・mysql2 を同梱）でも dry-run が通った
 
 ## 9. PR の分け方
 
