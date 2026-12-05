@@ -15,7 +15,7 @@
 - **閲覧**: run 一覧/詳細、自己ベスト・自分の run 内ランキング。
 - **記述分析**: スコア散布図 / アップグレード取得タイムライン（系統構成・アップグレード別。[06](./06-analysis.md) §1.2）。
 - **カタログ管理（最小）**: 未検証一覧・マージ・孤児削除（**verify は UI から行わない**。昇格は seed への `evidence` 記述＋PR。正典は [08](./08-catalog-lifecycle.md)）。
-- **基盤**: monorepo（shared/database/server/web）、MySQL（→ Postgres 18 へ移行中。[09](./09-postgres.md)）、docker compose watch、Biome/Vitest、git 2.55+ hooks。
+- **基盤**: monorepo（shared/database/server/web）、Postgres 18（2026-12-05 に MySQL から移した。[09](./09-postgres.md)）、docker compose watch、Biome/Vitest、git 2.55+ hooks。
 
 ## スクショ自動解析（Phase3 から前倒し・進行中）
 

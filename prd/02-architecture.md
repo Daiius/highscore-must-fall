@@ -106,7 +106,6 @@ shared  ← database ← server ← (worker)
 
 - 環境変数の実体（`.env*`）は**コミットしない**。雛形 `.env.database.example` 等を各自コピーして使う。
 - DB は Postgres 18（volume `pg-data`）。初回は server コンテナで `pnpm db:provision` → `pnpm db:migrate` → `pnpm db:seed`。
-  MySQL の頃の volume（`db-data`）は、データ移行の練習用の `db-mysql`（profile `mysql`）だけが読む（[09](./09-postgres.md) §8.1）。
 
 ### 5.1 同一オリジン配信（dev / 本番で共通の規約）
 
