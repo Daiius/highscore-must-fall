@@ -23,9 +23,13 @@
     "format": "biome format --write .",
     "check": "biome check .",
     "test": "vitest run",
+    "test:db": "pnpm --filter server test:db",
+    "db:provision": "pnpm --filter database provision",
     "db:migrate": "pnpm --filter database migrate",
+    "db:migrate-from-mysql": "pnpm --filter database migrate-from-mysql",
     "db:seed": "pnpm --filter database seed",
-    "prepare": "sh .githooks/install.sh"
+    "prepare": "sh .githooks/install.sh",
+    "db:generate": "pnpm --filter database generate"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.3.0",

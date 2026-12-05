@@ -20,6 +20,20 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
+    # 実 Postgres に当てるテスト（pnpm test:db。prd/09-postgres.md §8.2）の相手。dev・本番と同じ版。
+    services:
+      postgres:
+        image: postgres:18
+        # CI の使い捨てのコンテナなので、パスワードを置かずに trust で受ける（リポジトリに資格情報の文字列を置かない）。
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
@@ -43,3 +57,19 @@ jobs:
 
       - name: Test
         run: pnpm test
+
+      # provision（superuser）→ migrate（管理ロール）で test DB を作り、server ロールで流す（本番と同じ権限の形）。
+      # パスワードは実行のたびに作る（service は trust なので値は何でも通るが、provision は空を許さない）。
+      - name: Test (Postgres)
+        run: |
+          export PG_SUPERUSER_PASSWORD="$(openssl rand -hex 16)"
+          export PG_ADMIN_PASSWORD="$(openssl rand -hex 16)"
+          export PG_PASSWORD="$(openssl rand -hex 16)"
+          pnpm test:db
+        env:
+          PG_HOST: 127.0.0.1
+          PG_PORT: 5432
+          PG_DATABASE: highscore_must_fall
+          PG_SUPERUSER: postgres
+          PG_ADMIN_USER: hsf_admin
+          PG_USER: hsf_server

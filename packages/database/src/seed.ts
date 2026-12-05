@@ -5,6 +5,7 @@
 // 名称リストの正典は ./catalog-data.ts（DB 非依存。テストから読めるよう分離）。
 // 正規名は shared の normalizeName を通す（正規形をそのまま canonical_key かつ display_name に使う）。
 
+import pg from 'pg'
 import { normalizeName } from 'shared'
 import {
   isVerified,
@@ -14,8 +15,19 @@ import {
   type UpgradeKind,
   type UpgradeSeed,
 } from './catalog-data'
-import { client, db, rewardCatalog, upgradeCatalog } from './index'
+import { connectionConfig, createDb } from './connection'
+import { rewardCatalog, upgradeCatalog } from './schema'
 import { shutdown } from './shutdown'
+
+try {
+  process.loadEnvFile('.env.database')
+} catch {
+  // env は既に注入済みの想定。
+}
+
+// 管理ロールで流す（migrate と同じ使い捨てコンテナの env で動く。prd/09 §2）。
+const client = new pg.Pool({ ...connectionConfig('admin'), max: 1 })
+const db = createDb(client)
 
 // DB の verified は seed の evidence の投影（DB に evidence は持たせない。prd/08 §3）。
 
@@ -56,7 +68,8 @@ async function main() {
     await db
       .insert(upgradeCatalog)
       .values(row)
-      .onDuplicateKeyUpdate({
+      .onConflictDoUpdate({
+        target: upgradeCatalog.canonicalKey,
         // kind は常に seed を正典として上書き（再 seed で既知分類のドリフトを戻す）。
         // verified は verified 行のみ昇格させ、仮登録行では既存値を保護する
         // （人手 verify の結果を再 seed で降格させない）。
@@ -69,7 +82,8 @@ async function main() {
     await db
       .insert(rewardCatalog)
       .values(row)
-      .onDuplicateKeyUpdate({
+      .onConflictDoUpdate({
+        target: rewardCatalog.canonicalKey,
         set: row.verified
           ? { displayName: row.displayName, verified: true }
           : { displayName: row.displayName },

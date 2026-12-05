@@ -21,7 +21,7 @@ import { ingestSubmission, toCanonicalRunRecord } from '../lib/ingest'
 import { deleteRun, getRunDetail, getRunImage, listRuns } from '../lib/run-queries'
 import { saveRun, updateRunRecord, updateRunStatus } from '../lib/runs'
 
-/** run_payload.source_note は MySQL TEXT（最大 65535 バイト）。UTF-8 バイト長で制限する。 */
+/** run_payload.source_note の上限（shared の TEXT の上限と同じ 65535 バイト）。UTF-8 バイト長で制限する。 */
 const TEXT_MAX_BYTES = 65535
 
 const createBody = z.object({
@@ -30,7 +30,7 @@ const createBody = z.object({
   format: z.enum(['json', 'yaml', 'auto']).default('auto'),
   status: z.enum(['draft', 'confirmed']),
   source: z.enum(['file_import', 'paste']).default('paste'),
-  /** 任意の投入日時上書き（ISO8601, offset 付き・MySQL DATETIME 範囲内）。無ければ record.played_at → 投入時刻。 */
+  /** 任意の投入日時上書き（ISO8601, offset 付き・西暦 1000–9999）。無ければ record.played_at → 投入時刻。 */
   playedAt: StoredDatetimeSchema.optional(),
   llmModel: z.string().max(128).optional(),
   sourceNote: z

@@ -15,17 +15,36 @@
 # ホストにポートを出すのは web だけ（db / server / seaweedfs は compose 網内のみ。
 # 他プロジェクトとのポート衝突を避け、remote 公開時の外向きの口を1つに保つ）。
 services:
+  # Postgres 18（prd/09-postgres.md §8.1）。初回は server コンテナで
+  # `pnpm db:provision` → `pnpm db:migrate` → `pnpm db:seed`（ロール・DATABASE は provision が作る）。
   db:
+    image: postgres:18-alpine
+    env_file:
+      - .env.database
+    volumes:
+      # Postgres 18 の公式イメージは /var/lib/postgresql/<版>/docker にデータを置く（親を mount する）。
+      - pg-data:/var/lib/postgresql
+    # ホストへのポート公開はしない（server からは docker network 越しに触れる）。
+    # 他プロジェクトと並行開発する際のホスト 5432 衝突を避けるため。
+    # ホストから直接触りたいときは compose.override.yaml で ports を足す。
+    healthcheck:
+      test: pg_isready -U postgres
+      interval: 5s
+      timeout: 20s
+      retries: 3
+      start_period: 5s
+
+  # 旧 MySQL（MySQL の頃の volume db-data をそのまま読む）。データ移行の練習（prd/09 §6）だけで使い、
+  # server は使わない。profile mysql なので `pnpm dev` では起動しない。後片付け（prd/09 §9 の 5）で外す。
+  db-mysql:
     image: mysql:8.4
+    profiles: [mysql]
     environment:
       TZ: "Asia/Tokyo"
     env_file:
       - .env.database
     volumes:
       - db-data:/var/lib/mysql
-    # ホストへのポート公開はしない（server からは docker network 越しに触れる）。
-    # 他プロジェクトと並行開発する際のホスト 3306 衝突を避けるため。
-    # ホストから直接触りたいときは compose.override.yaml で ports を足す。
     cap_add:
       - SYS_NICE
     healthcheck:
@@ -131,6 +150,7 @@ services:
 # それを起動する compose は運用側に持つ（具体構成は非公開の運用メモ）。
 
 volumes:
-  db-data:
+  pg-data:
+  db-data: # 旧 MySQL（db-mysql。prd/09 §8.1。後片付けで外す）
   blob-data: # BlobStore local 実装のフォールバック用（開発既定は seaweedfs）
   seaweed-data:

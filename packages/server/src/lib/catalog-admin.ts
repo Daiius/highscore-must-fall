@@ -157,7 +157,10 @@ async function mergeUpgrade(sourceId: string, targetId: string): Promise<Catalog
         upgradeCatalogId: targetId,
         aliasKey: source.canonicalKey,
       })
-      .onDuplicateKeyUpdate({ set: { upgradeCatalogId: targetId } })
+      .onConflictDoUpdate({
+        target: [catalogAlias.catalogKind, catalogAlias.aliasKey],
+        set: { upgradeCatalogId: targetId },
+      })
 
     await tx.delete(upgradeCatalog).where(eq(upgradeCatalog.id, sourceId))
     return { ok: true, mergedEntries: affectedRows(moved) } as const
@@ -229,7 +232,10 @@ async function mergeReward(sourceId: string, targetId: string): Promise<CatalogM
         rewardCatalogId: targetId,
         aliasKey: source.canonicalKey,
       })
-      .onDuplicateKeyUpdate({ set: { rewardCatalogId: targetId } })
+      .onConflictDoUpdate({
+        target: [catalogAlias.catalogKind, catalogAlias.aliasKey],
+        set: { rewardCatalogId: targetId },
+      })
 
     await tx.delete(rewardCatalog).where(eq(rewardCatalog.id, sourceId))
     return { ok: true, mergedEntries: sourceRows.length } as const
@@ -402,9 +408,7 @@ async function deleteOrphanReward(id: string): Promise<CatalogMutationResult> {
   })
 }
 
-/** drizzle/mysql2 の update 結果から affectedRows を取り出す（型は driver 依存）。 */
-function affectedRows(result: unknown): number {
-  const header = Array.isArray(result) ? result[0] : result
-  const n = (header as { affectedRows?: number } | undefined)?.affectedRows
-  return typeof n === 'number' ? n : 0
+/** drizzle(node-postgres) の update 結果（QueryResult）から更新件数を取り出す。 */
+function affectedRows(result: { rowCount: number | null }): number {
+  return result.rowCount ?? 0
 }

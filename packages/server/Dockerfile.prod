@@ -83,14 +83,19 @@ COPY --from=build /deploy/node_modules/semver      ./node_modules/semver
 # migrate / seed のエントリ。**使い捨てコンテナとして明示的に実行する**（起動時の自動適用に
 # はしない——失敗時の挙動と、将来インスタンスを増やしたときの競合が読めなくなるため）。
 #
+#   docker compose run --rm <provision service> # command: ["node", "/app/provision.js"]（superuser。prd/09 §2.1）
 #   docker compose run --rm <migrate service>   # command: ["node", "/app/migrate.js"]
 #   docker compose run --rm <seed service>      # command: ["node", "/app/seed.js"]
 #
 # ⚠ ENTRYPOINT を持たない（CMD が `node server.js`。上の ENTRYPOINT [] を参照）ので、
 #   compose の command は **`node` から書く**。パスだけ渡す形（`["/app/migrate.js"]`）は通らない。
 # ⚠ distroless には**シェルが無い**。`docker compose exec <service> sh` は使えない。
+COPY --from=build /workspace/packages/database/dist/provision.js ./provision.js
 COPY --from=build /workspace/packages/database/dist/migrate.js ./migrate.js
 COPY --from=build /workspace/packages/database/dist/seed.js    ./seed.js
+# MySQL からのデータ移行（一度きり。prd/09 §6・§7）。後片付けの PR（§9 の 5）で外す。
+#   command: ["node", "/app/migrate-from-mysql.js"]（既定 dry-run。env に MIGRATE_APPLY=1 で COMMIT）
+COPY --from=build /workspace/packages/database/dist/migrate-from-mysql.js ./migrate-from-mysql.js
 
 # 生成済みの SQL。**バンドルには含まれない**（migrator が実行時に fs で読むため）。
 # ⚠ ここを忘れると、マイグレーションを流すまで気づけない。

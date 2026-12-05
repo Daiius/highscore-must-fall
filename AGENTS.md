@@ -50,14 +50,14 @@
 | [prd/06-analysis.md](./prd/06-analysis.md) | MVP 記述分析 / Phase2 相関分析 |
 | [prd/07-roadmap.md](./prd/07-roadmap.md) | フェーズ分け |
 | [prd/08-catalog-lifecycle.md](./prd/08-catalog-lifecycle.md) | カタログの verify 手続き / evidence / 孤児掃除 / 管理 UI のスコープ / bot 誤読への対処 |
-| [prd/09-postgres.md](./prd/09-postgres.md) | MySQL → Postgres 18 への移行（設計・下書き）/ 型 / 日時の列ごとの解釈 / データ移行 / 切り替え |
+| [prd/09-postgres.md](./prd/09-postgres.md) | MySQL → Postgres 18 への移行（移行本体の実装中）/ 型 / 日時の列ごとの解釈 / データ移行 / 切り替え |
 
 > 仕様策定の経緯（grill ログ）: [`prd/_grilling/decisions.md`](./prd/_grilling/decisions.md)
 
 ## 技術スタック / 構成
 
 - フルスタック TypeScript の **pnpm monorepo**。
-- **DB**: MySQL 8.4 / **API**: Hono(RPC) / **ORM**: Drizzle ORM 1.0 RC / **Auth**: better-auth(Google OAuth)
+- **DB**: Postgres 18（[prd/09](./prd/09-postgres.md)。本番は切り替えまで MySQL）/ **API**: Hono(RPC) / **ORM**: Drizzle ORM 1.0 RC / **Auth**: better-auth(Google OAuth)
 - **Front**: Vite + React 19 + TanStack Router + TailwindCSS
 - **開発環境**: docker compose watch（bind mount 最小）/ **Lint+Format**: Biome / **Test**: Vitest
 - **Git hooks**: git 2.55+ の config ベース hooks（`.githooks.gitconfig` + `.githooks/`、`pnpm install` で有効化）。**git >= 2.55 前提**。
@@ -81,7 +81,9 @@ pnpm dev:remote   # 同上 + .env.remote（リモート dev 公開。prd/02 §5.
 pnpm typecheck    # 全パッケージ tsc --noEmit
 pnpm lint         # Biome lint
 pnpm format       # Biome format
-pnpm test         # Vitest
+pnpm test         # Vitest（DB 無し）
+pnpm test:db      # Vitest（実 Postgres。server コンテナの中で。prd/09 §8.2）
+pnpm db:provision # DATABASE とロールを用意（superuser・冪等。初回と test:db の前提。prd/09 §2.1）
 pnpm db:migrate   # Drizzle マイグレーション適用（本番イメージにも同じエントリを同梱。prd/02 §9.1）
 pnpm db:seed      # 初期カタログ等のシード投入（冪等）
 pnpm deploy:web   # web をビルドして配信先へ（既定 dry-run、--apply で反映。接続先は .env.deploy。追従を有効にした 2026-11-20 以降は使わない。prd/02 §9.2）

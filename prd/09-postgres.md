@@ -1,7 +1,7 @@
 # 09. Postgres への移行
 
 本章は、DB を MySQL から **Postgres 18** へ移す設計を定める。
-**状態**（2026-12-05）: 📝 **設計（下書き）**。実装・本番反映はこれから。
+**状態**（2026-12-05）: 🛠 **移行本体（§9 の 2・#60）とデータ移行エントリ（§9 の 3）を実装済み・切り替え待ち**（dev は Postgres で動き、dev の旧 MySQL から移す練習も済んだ）。本番の切り替え（§7）はこれから。
 
 所有者の別のプロジェクト 2 つ（seseraki・girls-side-analysis）で、同じ構成（drizzle-orm 1.0 RC・better-auth・node-postgres・Postgres 18）を
 すでに移している。そこで確かめた事実と踏んだ罠を前提にする。ただし**このリポジトリの形に当てはまるかは、実 DB のテストで確かめ直す**（§8）。
@@ -74,8 +74,8 @@
 
 | MySQL（今） | Postgres | 補足 |
 |---|---|---|
-| `timestamp`（`fsp: 3` を含む） | **`timestamptz`**（精度は今と同じ） | 接続の時刻帯に依存しない。`Date` で往復する |
-| `datetime`（`run.played_at`・`analysis_job.leased_until`） | **`timestamptz`** | 今は UTC の壁時計で入っている（`timezone: 'Z'`）。移行では UTC として読む（§6.3） |
+| `timestamp`（`fsp: 3` を含む） | **`timestamptz(3)`** | 接続の時刻帯に依存しない。`Date` で往復する。精度は JS の `Date` に合わせて**全列ミリ秒にそろえた**（MySQL では認証の表だけがミリ秒で、ほかは秒） |
+| `datetime`（`run.played_at`・`analysis_job.leased_until`） | **`timestamptz(3)`** | 今は UTC の壁時計で入っている（`timezone: 'Z'`）。移行では UTC として読む（§6.3） |
 | `json`（`run_payload.raw_payload`） | **`jsonb`** | MySQL の `JSON` もキーの順序を保たない（正規化して持つ）ので、`jsonb` で失うものは無い |
 | `mysqlEnum` ×8 | **`text` + CHECK** | §3.1 |
 | `varchar(n)` / `text` / `int` / `boolean` | 同じ型 | 長さも変えない（`varchar(191)` は MySQL の索引長の名残だが、差分を小さく保つ） |
@@ -146,7 +146,7 @@ CHECK（`upgrade_entry_type_target_chk`・`catalog_alias_kind_target_chk`）。
 🔒 **移行に含める。** データ移行の dry-run（§6.4）で**本番データが満たすことを確かめてから**確定する。
 満たさない行があれば、制約を緩めるか、データを直すかをその場で決める。
 
-候補（コードとコメントが前提にしている不変条件）:
+入れた制約（コードとコメントが前提にしている不変条件。名前は `schema.ts` の CHECK の名前）:
 
 | 表 | 制約 | 前提にしている箇所 |
 |---|---|---|
@@ -159,6 +159,7 @@ CHECK（`upgrade_entry_type_target_chk`・`catalog_alias_kind_target_chk`）。
 | `run_image` | `byte_size > 0`・`width` / `height > 0`（null 可） | アップロードの検証 |
 | `analysis_job` | `attempt_count >= 0` | claim で 1 ずつ増える |
 
+- null を許す列（`run` のコア指標・`upgrade_order`・`width` / `height`）は、CHECK が null を通す（SQL の三値論理）ので、条件をそのまま書いている
 - ⚠ 確かめずに入れない候補: `analysis_job` の `status = 'running'` と `leased_until is not null` の対応（完了・失敗の各経路での戻し方を見てから）
 
 ## 5. コードの変更点（移行本体）
@@ -252,9 +253,10 @@ VPS の上で MySQL から読み、Postgres へ書く。そのイメージだけ
 - 🔒 「どう入ったか」は**列ごとに `plan.ts` に宣言**し、宣言の無い日時の列があれば止める（表を足したときに黙って片方の読み方に落ちないように）
 - 🔴 **MySQL の読み取り接続は、最初の SELECT より前にセッションを UTC（`time_zone = '+00:00'`）に固定する。** 固定した後に `@@session.time_zone` を読み返し、
   UTC でなければ**何も書かずに中止する**（seseraki・girls-side と同じ）
-- 9 時間を足す列の検査: 移行の後、`users.created_at` が最初の `run.created_at` より前にあること・`account.updated_at` が直近のログインの時刻（所有者が覚えている範囲）と合うことを見る
+- 9 時間を足す列の検査: 移行は「どの run も持ち主の `users.created_at` より後に作られている」ことを確かめ、崩れていれば確定しない（1 秒の幅を許す。`run.created_at` は秒の精度）。
+  あわせて日時の列ごとの最小・最大を出力するので、人の目でも見る。そのうえで移行の後、`users.created_at` が最初の `run.created_at` より前にあること・`account.updated_at` が直近のログインの時刻（所有者が覚えている範囲）と合うことを見る
 - ⚠ 前提は「本番の MySQL のセッションの時刻帯が、書かれた期間ずっと JST だった」こと。移行の dry-run の前に `@@global.time_zone` を記録しておく
-- そのほか: `json` → `jsonb`（文字列のまま受けて渡す）・enum → `text`・`tinyint(1)` → `boolean`
+- そのほか: `json` → `jsonb`（mysql2 の `jsonStrings` で文字列のまま受け、JSON として読めることだけを確かめて渡す）・enum → `text`・`tinyint(1)` → `boolean`
 - 🔒 **全体を 1 つのトランザクションで入れる。** 途中で失敗したら Postgres は空のまま
 
 ### 6.4 検査（既定 dry-run）
@@ -321,7 +323,10 @@ girls-side の記録（§7.4）にならい、**追従を版の固定（pin）�
 
 🔒 **実際の Postgres に当てるテストの土台をこの移行で入れる**（今は DB を使うテストが無い）。sqlite や pglite で代替しない。
 
-- `pnpm test:db`（`*.db.test.ts`。通常の `pnpm test` は DB 無しのまま）。CI は `services: postgres:18`
+- `pnpm test:db`（`*.db.test.ts`。通常の `pnpm test` は DB 無しのまま。ルートの `vitest.config.ts` が除く）。CI は `services: postgres:18`
+  - 置き場所は server（`packages/server/vitest.db.config.ts`・`test/global-setup.ts`・`src/lib/__tests__/postgres.db.test.ts`）。テストしたいクエリが server にあるため。
+    provision と接続設定は `database/provision`・`database/connection` のサブパスから読む（`database` 本体の import はプールを作る）
+  - dev では server コンテナの中で流す（`.env.database` に superuser・管理ロール・server ロールの資格情報がそろっている）
 - `globalSetup` は superuser でテスト用の DATABASE を作り直し、**`drizzle-kit push` ではなく `migrate.js` と同じ migrator で 0000 を当てる**（本番に流す SQL そのものを検査するため）
 - テストは **server ロール**（DML のみ）で動く。provision も本番と同じコードを通すので、権限の付け忘れもテストで落ちる
 - 移行で足すテスト:
@@ -329,7 +334,21 @@ girls-side の記録（§7.4）にならい、**追従を版の固定（pin）�
   - `updated_at` のトリガー（§3.4）
   - 集計の戻り値が number であること（§3.6）
   - 並行の書き込み（§5.1）。**ロックを外す変異を当てて落ちることを見る**（girls-side では 1 周だけだとロックが無くても通ったので、10 周重ねた）
+    - ✅ 2026-12-05: 同じ未知の名前の同時保存・マージと保存の同時実行・ジョブの同時 claim の 3 つ。それぞれ
+      「カタログの `onConflictDoNothing` を外す」「既知名の探索の `FOR UPDATE` を外す」「claim の `FOR UPDATE SKIP LOCKED` を外す」変異で、狙ったテストだけが落ちることを確かめた
   - データ移行の書き込み・違反の列挙・件数の照合・日時の列ごとの解釈（§6。MySQL 無しに行を注入する）
+
+### 8.3 データ移行の練習（2026-12-05・dev）
+
+dev の旧 MySQL（`db-mysql`・volume `db-data`。`@@global.time_zone` = `SYSTEM`・`@@system_time_zone` = `JST`。本番と同じ）から、使い捨ての DATABASE へ
+provision → migrate → 移行の dry-run → apply → 二重実行 → seed の順に流した。
+
+- dry-run と apply: 違反 0 件・全表の件数が一致（users 1・account 1・run 2・upgrade_catalog 69・reward_catalog 30・run_payload 2・upgrade_entry 4・reward_entry 2）
+- 9 時間の扱い: 足した後の `users.created_at`（11:19:07Z）は、DB の既定値で入った seed のカタログの `created_at`（11:18:58Z）の 9 秒後で、
+  「seed を流してからログインした」順序と合う（足さなければ seed より前の 02:19Z になる）。`run.played_at`（アプリが書いた DATETIME）と
+  `run.created_at`（DB の既定値）も一致した
+- 2 回目は「移行先が空ではない」で何も書かずに止まった。seed は移した後のカタログに冪等に当たり、MySQL に無かった名前だけを足した
+- 本番イメージに入るバンドル（`dist/migrate-from-mysql.js`・mysql2 を同梱）でも dry-run が通った
 
 ## 9. PR の分け方
 
@@ -347,6 +366,14 @@ girls-side の記録（§7.4）にならい、**追従を版の固定（pin）�
 - ロール名・DATABASE 名（所有者と決める）
 - 切り替えの日時と段取り（§7。所有者と決める）
 - §4.2 の「確かめずに入れない候補」
+
+### 10.1 移行本体で決めたこと（2026-12-05）
+
+- 日時の精度は全列 `timestamptz(3)`（§3）
+- seed は管理ロールで流す（migrate と同じ使い捨てコンテナの env で動くように）
+- `database` を import するだけの単体テストは、DB の env が無くても落ちない（`VITEST` のときだけ接続設定の検査を緩める。接続は最初のクエリまで張られない）
+- dev の `db:push`（drizzle-kit push）は外した。トリガーを作らないので、dev も `db:migrate` に一本化する（seseraki と同じ）
+- `shared` の日時の範囲のエラーメッセージから「MySQL DATETIME」の語を外した（値は変えない。§3.7）
 
 ## 11. 移行の後（検討）
 

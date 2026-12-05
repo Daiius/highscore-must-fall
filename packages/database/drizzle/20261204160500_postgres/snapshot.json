@@ -1,1566 +1,2295 @@
 {
-  "version": "6",
-  "dialect": "mysql",
-  "id": "ca4c8eb1-41c8-411d-8ee2-a07baf1f75dc",
+  "version": "8",
+  "dialect": "postgres",
+  "id": "bb68df85-3751-4328-99be-631d4be0fca7",
   "prevIds": [
-    "594a79dc-4ab6-47d1-832c-c1e26a6a8307"
+    "00000000-0000-0000-0000-000000000000"
   ],
   "ddl": [
     {
+      "isRlsEnabled": false,
       "name": "account",
-      "entityType": "tables"
+      "entityType": "tables",
+      "schema": "public"
     },
     {
+      "isRlsEnabled": false,
       "name": "analysis_job",
-      "entityType": "tables"
+      "entityType": "tables",
+      "schema": "public"
     },
     {
+      "isRlsEnabled": false,
       "name": "catalog_alias",
-      "entityType": "tables"
+      "entityType": "tables",
+      "schema": "public"
     },
     {
+      "isRlsEnabled": false,
       "name": "reward_catalog",
-      "entityType": "tables"
+      "entityType": "tables",
+      "schema": "public"
     },
     {
+      "isRlsEnabled": false,
       "name": "reward_entry",
-      "entityType": "tables"
+      "entityType": "tables",
+      "schema": "public"
     },
     {
+      "isRlsEnabled": false,
       "name": "run",
-      "entityType": "tables"
+      "entityType": "tables",
+      "schema": "public"
     },
     {
+      "isRlsEnabled": false,
       "name": "run_image",
-      "entityType": "tables"
+      "entityType": "tables",
+      "schema": "public"
     },
     {
+      "isRlsEnabled": false,
       "name": "run_payload",
-      "entityType": "tables"
+      "entityType": "tables",
+      "schema": "public"
     },
     {
+      "isRlsEnabled": false,
       "name": "session",
-      "entityType": "tables"
+      "entityType": "tables",
+      "schema": "public"
     },
     {
+      "isRlsEnabled": false,
       "name": "upgrade_catalog",
-      "entityType": "tables"
+      "entityType": "tables",
+      "schema": "public"
     },
     {
+      "isRlsEnabled": false,
       "name": "upgrade_entry",
-      "entityType": "tables"
+      "entityType": "tables",
+      "schema": "public"
     },
     {
-      "name": "user",
-      "entityType": "tables"
+      "isRlsEnabled": false,
+      "name": "users",
+      "entityType": "tables",
+      "schema": "public"
     },
     {
+      "isRlsEnabled": false,
       "name": "verification",
-      "entityType": "tables"
+      "entityType": "tables",
+      "schema": "public"
     },
     {
       "type": "varchar(36)",
+      "typeSchema": null,
       "notNull": true,
-      "autoIncrement": false,
-      "default": null,
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
+      "dimensions": 0,
+      "default": "gen_random_uuid()",
       "generated": null,
+      "identity": null,
       "name": "id",
       "entityType": "columns",
+      "schema": "public",
       "table": "account"
     },
     {
       "type": "text",
+      "typeSchema": null,
       "notNull": true,
-      "autoIncrement": false,
+      "dimensions": 0,
       "default": null,
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
       "generated": null,
+      "identity": null,
       "name": "account_id",
       "entityType": "columns",
+      "schema": "public",
       "table": "account"
     },
     {
       "type": "text",
+      "typeSchema": null,
       "notNull": true,
-      "autoIncrement": false,
+      "dimensions": 0,
       "default": null,
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
       "generated": null,
+      "identity": null,
       "name": "provider_id",
       "entityType": "columns",
+      "schema": "public",
       "table": "account"
     },
     {
       "type": "varchar(36)",
+      "typeSchema": null,
       "notNull": true,
-      "autoIncrement": false,
+      "dimensions": 0,
       "default": null,
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
       "generated": null,
+      "identity": null,
       "name": "user_id",
       "entityType": "columns",
+      "schema": "public",
       "table": "account"
     },
     {
       "type": "text",
+      "typeSchema": null,
       "notNull": false,
-      "autoIncrement": false,
+      "dimensions": 0,
       "default": null,
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
       "generated": null,
+      "identity": null,
       "name": "access_token",
       "entityType": "columns",
+      "schema": "public",
       "table": "account"
     },
     {
       "type": "text",
+      "typeSchema": null,
       "notNull": false,
-      "autoIncrement": false,
+      "dimensions": 0,
       "default": null,
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
       "generated": null,
+      "identity": null,
       "name": "refresh_token",
       "entityType": "columns",
+      "schema": "public",
       "table": "account"
     },
     {
       "type": "text",
+      "typeSchema": null,
       "notNull": false,
-      "autoIncrement": false,
+      "dimensions": 0,
       "default": null,
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
       "generated": null,
+      "identity": null,
       "name": "id_token",
       "entityType": "columns",
+      "schema": "public",
       "table": "account"
     },
     {
-      "type": "timestamp(3)",
+      "type": "timestamp(3) with time zone",
+      "typeSchema": null,
       "notNull": false,
-      "autoIncrement": false,
+      "dimensions": 0,
       "default": null,
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
       "generated": null,
+      "identity": null,
       "name": "access_token_expires_at",
       "entityType": "columns",
+      "schema": "public",
       "table": "account"
     },
     {
-      "type": "timestamp(3)",
+      "type": "timestamp(3) with time zone",
+      "typeSchema": null,
       "notNull": false,
-      "autoIncrement": false,
+      "dimensions": 0,
       "default": null,
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
       "generated": null,
+      "identity": null,
       "name": "refresh_token_expires_at",
       "entityType": "columns",
+      "schema": "public",
       "table": "account"
     },
     {
       "type": "text",
+      "typeSchema": null,
       "notNull": false,
-      "autoIncrement": false,
+      "dimensions": 0,
       "default": null,
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
       "generated": null,
+      "identity": null,
       "name": "scope",
       "entityType": "columns",
+      "schema": "public",
       "table": "account"
     },
     {
       "type": "text",
+      "typeSchema": null,
       "notNull": false,
-      "autoIncrement": false,
+      "dimensions": 0,
       "default": null,
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
       "generated": null,
+      "identity": null,
       "name": "password",
       "entityType": "columns",
+      "schema": "public",
       "table": "account"
     },
     {
-      "type": "timestamp(3)",
+      "type": "timestamp(3) with time zone",
+      "typeSchema": null,
       "notNull": true,
-      "autoIncrement": false,
-      "default": "(now())",
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
+      "dimensions": 0,
+      "default": "now()",
       "generated": null,
+      "identity": null,
       "name": "created_at",
       "entityType": "columns",
+      "schema": "public",
       "table": "account"
     },
     {
-      "type": "timestamp(3)",
+      "type": "timestamp(3) with time zone",
+      "typeSchema": null,
       "notNull": true,
-      "autoIncrement": false,
-      "default": "(now())",
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
+      "dimensions": 0,
+      "default": "now()",
       "generated": null,
+      "identity": null,
       "name": "updated_at",
       "entityType": "columns",
+      "schema": "public",
       "table": "account"
     },
     {
       "type": "varchar(36)",
+      "typeSchema": null,
       "notNull": true,
-      "autoIncrement": false,
+      "dimensions": 0,
       "default": null,
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
       "generated": null,
+      "identity": null,
       "name": "run_id",
       "entityType": "columns",
+      "schema": "public",
       "table": "analysis_job"
     },
     {
       "type": "varchar(36)",
+      "typeSchema": null,
       "notNull": true,
-      "autoIncrement": false,
+      "dimensions": 0,
       "default": null,
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
       "generated": null,
+      "identity": null,
       "name": "owner_id",
       "entityType": "columns",
-      "table": "analysis_job"
-    },
-    {
-      "type": "enum('queued','running','succeeded','failed')",
-      "notNull": true,
-      "autoIncrement": false,
-      "default": "'queued'",
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
-      "generated": null,
-      "name": "status",
-      "entityType": "columns",
-      "table": "analysis_job"
-    },
-    {
-      "type": "int",
-      "notNull": true,
-      "autoIncrement": false,
-      "default": "0",
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
-      "generated": null,
-      "name": "attempt_count",
-      "entityType": "columns",
+      "schema": "public",
       "table": "analysis_job"
     },
     {
       "type": "text",
-      "notNull": false,
-      "autoIncrement": false,
-      "default": null,
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'queued'",
       "generated": null,
-      "name": "last_error",
+      "identity": null,
+      "name": "status",
       "entityType": "columns",
+      "schema": "public",
       "table": "analysis_job"
     },
     {
-      "type": "datetime",
-      "notNull": false,
-      "autoIncrement": false,
-      "default": null,
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "0",
       "generated": null,
+      "identity": null,
+      "name": "attempt_count",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "analysis_job"
+    },
+    {
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "last_error",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "analysis_job"
+    },
+    {
+      "type": "timestamp(3) with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
       "name": "leased_until",
       "entityType": "columns",
+      "schema": "public",
       "table": "analysis_job"
     },
     {
       "type": "varchar(128)",
+      "typeSchema": null,
       "notNull": false,
-      "autoIncrement": false,
+      "dimensions": 0,
       "default": null,
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
       "generated": null,
+      "identity": null,
       "name": "llm_model",
       "entityType": "columns",
+      "schema": "public",
       "table": "analysis_job"
     },
     {
-      "type": "timestamp",
+      "type": "timestamp(3) with time zone",
+      "typeSchema": null,
       "notNull": true,
-      "autoIncrement": false,
-      "default": "(now())",
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
+      "dimensions": 0,
+      "default": "now()",
       "generated": null,
+      "identity": null,
       "name": "created_at",
       "entityType": "columns",
+      "schema": "public",
       "table": "analysis_job"
     },
     {
-      "type": "timestamp",
+      "type": "timestamp(3) with time zone",
+      "typeSchema": null,
       "notNull": true,
-      "autoIncrement": false,
-      "default": "(now())",
-      "onUpdateNow": true,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
+      "dimensions": 0,
+      "default": "now()",
       "generated": null,
+      "identity": null,
       "name": "updated_at",
       "entityType": "columns",
+      "schema": "public",
       "table": "analysis_job"
     },
     {
       "type": "varchar(36)",
+      "typeSchema": null,
       "notNull": true,
-      "autoIncrement": false,
+      "dimensions": 0,
       "default": null,
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
       "generated": null,
+      "identity": null,
       "name": "id",
       "entityType": "columns",
+      "schema": "public",
       "table": "catalog_alias"
     },
     {
-      "type": "enum('upgrade','reward')",
+      "type": "text",
+      "typeSchema": null,
       "notNull": true,
-      "autoIncrement": false,
+      "dimensions": 0,
       "default": null,
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
       "generated": null,
+      "identity": null,
       "name": "catalog_kind",
       "entityType": "columns",
+      "schema": "public",
       "table": "catalog_alias"
     },
     {
       "type": "varchar(36)",
+      "typeSchema": null,
       "notNull": false,
-      "autoIncrement": false,
+      "dimensions": 0,
       "default": null,
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
       "generated": null,
+      "identity": null,
       "name": "upgrade_catalog_id",
       "entityType": "columns",
+      "schema": "public",
       "table": "catalog_alias"
     },
     {
       "type": "varchar(36)",
+      "typeSchema": null,
       "notNull": false,
-      "autoIncrement": false,
+      "dimensions": 0,
       "default": null,
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
       "generated": null,
+      "identity": null,
       "name": "reward_catalog_id",
       "entityType": "columns",
+      "schema": "public",
       "table": "catalog_alias"
     },
     {
       "type": "varchar(191)",
+      "typeSchema": null,
       "notNull": true,
-      "autoIncrement": false,
+      "dimensions": 0,
       "default": null,
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
       "generated": null,
+      "identity": null,
       "name": "alias_key",
       "entityType": "columns",
+      "schema": "public",
       "table": "catalog_alias"
     },
     {
       "type": "varchar(36)",
+      "typeSchema": null,
       "notNull": true,
-      "autoIncrement": false,
+      "dimensions": 0,
       "default": null,
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
       "generated": null,
+      "identity": null,
       "name": "id",
       "entityType": "columns",
+      "schema": "public",
       "table": "reward_catalog"
     },
     {
       "type": "varchar(191)",
+      "typeSchema": null,
       "notNull": true,
-      "autoIncrement": false,
+      "dimensions": 0,
       "default": null,
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
       "generated": null,
+      "identity": null,
       "name": "canonical_key",
       "entityType": "columns",
+      "schema": "public",
       "table": "reward_catalog"
     },
     {
       "type": "varchar(191)",
+      "typeSchema": null,
       "notNull": true,
-      "autoIncrement": false,
+      "dimensions": 0,
       "default": null,
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
       "generated": null,
+      "identity": null,
       "name": "display_name",
       "entityType": "columns",
+      "schema": "public",
       "table": "reward_catalog"
     },
     {
       "type": "boolean",
+      "typeSchema": null,
       "notNull": true,
-      "autoIncrement": false,
+      "dimensions": 0,
       "default": "false",
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
       "generated": null,
+      "identity": null,
       "name": "verified",
       "entityType": "columns",
+      "schema": "public",
       "table": "reward_catalog"
     },
     {
       "type": "varchar(36)",
+      "typeSchema": null,
       "notNull": false,
-      "autoIncrement": false,
+      "dimensions": 0,
       "default": null,
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
       "generated": null,
+      "identity": null,
       "name": "first_seen_run_id",
       "entityType": "columns",
+      "schema": "public",
       "table": "reward_catalog"
     },
     {
-      "type": "timestamp",
+      "type": "timestamp(3) with time zone",
+      "typeSchema": null,
       "notNull": true,
-      "autoIncrement": false,
-      "default": "(now())",
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
+      "dimensions": 0,
+      "default": "now()",
       "generated": null,
+      "identity": null,
       "name": "created_at",
       "entityType": "columns",
+      "schema": "public",
       "table": "reward_catalog"
     },
     {
       "type": "varchar(36)",
+      "typeSchema": null,
       "notNull": true,
-      "autoIncrement": false,
+      "dimensions": 0,
       "default": null,
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
       "generated": null,
+      "identity": null,
       "name": "id",
       "entityType": "columns",
+      "schema": "public",
       "table": "reward_entry"
     },
     {
       "type": "varchar(36)",
+      "typeSchema": null,
       "notNull": true,
-      "autoIncrement": false,
+      "dimensions": 0,
       "default": null,
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
       "generated": null,
+      "identity": null,
       "name": "owner_id",
       "entityType": "columns",
+      "schema": "public",
       "table": "reward_entry"
     },
     {
       "type": "varchar(36)",
+      "typeSchema": null,
       "notNull": true,
-      "autoIncrement": false,
+      "dimensions": 0,
       "default": null,
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
       "generated": null,
+      "identity": null,
       "name": "run_id",
       "entityType": "columns",
+      "schema": "public",
       "table": "reward_entry"
     },
     {
       "type": "varchar(36)",
+      "typeSchema": null,
       "notNull": true,
-      "autoIncrement": false,
+      "dimensions": 0,
       "default": null,
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
       "generated": null,
+      "identity": null,
       "name": "reward_catalog_id",
       "entityType": "columns",
+      "schema": "public",
       "table": "reward_entry"
     },
     {
-      "type": "int",
+      "type": "integer",
+      "typeSchema": null,
       "notNull": true,
-      "autoIncrement": false,
+      "dimensions": 0,
       "default": null,
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
       "generated": null,
+      "identity": null,
       "name": "count",
       "entityType": "columns",
+      "schema": "public",
       "table": "reward_entry"
     },
     {
-      "type": "int",
+      "type": "integer",
+      "typeSchema": null,
       "notNull": true,
-      "autoIncrement": false,
+      "dimensions": 0,
       "default": null,
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
       "generated": null,
+      "identity": null,
       "name": "points",
       "entityType": "columns",
+      "schema": "public",
       "table": "reward_entry"
     },
     {
       "type": "varchar(36)",
+      "typeSchema": null,
       "notNull": true,
-      "autoIncrement": false,
+      "dimensions": 0,
       "default": null,
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
       "generated": null,
+      "identity": null,
       "name": "id",
       "entityType": "columns",
+      "schema": "public",
       "table": "run"
     },
     {
       "type": "varchar(36)",
+      "typeSchema": null,
       "notNull": true,
-      "autoIncrement": false,
+      "dimensions": 0,
       "default": null,
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
       "generated": null,
+      "identity": null,
       "name": "owner_id",
       "entityType": "columns",
+      "schema": "public",
       "table": "run"
     },
     {
       "type": "varchar(191)",
+      "typeSchema": null,
       "notNull": true,
-      "autoIncrement": false,
+      "dimensions": 0,
       "default": "'UTOPIA MUST FALL'",
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
       "generated": null,
+      "identity": null,
       "name": "game",
       "entityType": "columns",
+      "schema": "public",
       "table": "run"
     },
     {
-      "type": "datetime",
+      "type": "timestamp(3) with time zone",
+      "typeSchema": null,
       "notNull": true,
-      "autoIncrement": false,
+      "dimensions": 0,
       "default": null,
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
       "generated": null,
+      "identity": null,
       "name": "played_at",
       "entityType": "columns",
+      "schema": "public",
       "table": "run"
     },
     {
-      "type": "enum('draft','confirmed')",
+      "type": "text",
+      "typeSchema": null,
       "notNull": true,
-      "autoIncrement": false,
+      "dimensions": 0,
       "default": "'draft'",
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
       "generated": null,
+      "identity": null,
       "name": "status",
       "entityType": "columns",
+      "schema": "public",
       "table": "run"
     },
     {
-      "type": "enum('file_import','paste','mcp','api','screenshot_auto')",
+      "type": "text",
+      "typeSchema": null,
       "notNull": true,
-      "autoIncrement": false,
+      "dimensions": 0,
       "default": null,
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
       "generated": null,
+      "identity": null,
       "name": "source",
       "entityType": "columns",
+      "schema": "public",
       "table": "run"
     },
     {
       "type": "varchar(32)",
+      "typeSchema": null,
       "notNull": true,
-      "autoIncrement": false,
+      "dimensions": 0,
       "default": null,
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
       "generated": null,
+      "identity": null,
       "name": "schema_version",
       "entityType": "columns",
+      "schema": "public",
       "table": "run"
     },
     {
-      "type": "int",
+      "type": "integer",
+      "typeSchema": null,
       "notNull": false,
-      "autoIncrement": false,
+      "dimensions": 0,
       "default": null,
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
       "generated": null,
+      "identity": null,
       "name": "days_survived",
       "entityType": "columns",
+      "schema": "public",
       "table": "run"
     },
     {
-      "type": "int",
+      "type": "integer",
+      "typeSchema": null,
       "notNull": false,
-      "autoIncrement": false,
+      "dimensions": 0,
       "default": null,
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
       "generated": null,
+      "identity": null,
       "name": "final_score",
       "entityType": "columns",
+      "schema": "public",
       "table": "run"
     },
     {
-      "type": "int",
+      "type": "integer",
+      "typeSchema": null,
       "notNull": false,
-      "autoIncrement": false,
+      "dimensions": 0,
       "default": null,
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
       "generated": null,
+      "identity": null,
       "name": "aliens_defeated",
       "entityType": "columns",
+      "schema": "public",
       "table": "run"
     },
     {
-      "type": "int",
+      "type": "integer",
+      "typeSchema": null,
       "notNull": false,
-      "autoIncrement": false,
+      "dimensions": 0,
       "default": null,
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
       "generated": null,
+      "identity": null,
       "name": "nukes_launched",
       "entityType": "columns",
+      "schema": "public",
       "table": "run"
     },
     {
-      "type": "int",
+      "type": "integer",
+      "typeSchema": null,
       "notNull": false,
-      "autoIncrement": false,
+      "dimensions": 0,
       "default": null,
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
       "generated": null,
+      "identity": null,
       "name": "apocalypse_bonus",
       "entityType": "columns",
+      "schema": "public",
       "table": "run"
     },
     {
-      "type": "int",
+      "type": "integer",
+      "typeSchema": null,
       "notNull": true,
-      "autoIncrement": false,
+      "dimensions": 0,
       "default": "0",
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
       "generated": null,
+      "identity": null,
       "name": "reroll_count",
       "entityType": "columns",
+      "schema": "public",
       "table": "run"
     },
     {
-      "type": "timestamp",
+      "type": "timestamp(3) with time zone",
+      "typeSchema": null,
       "notNull": true,
-      "autoIncrement": false,
-      "default": "(now())",
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
+      "dimensions": 0,
+      "default": "now()",
       "generated": null,
+      "identity": null,
       "name": "created_at",
       "entityType": "columns",
+      "schema": "public",
       "table": "run"
     },
     {
-      "type": "timestamp",
+      "type": "timestamp(3) with time zone",
+      "typeSchema": null,
       "notNull": true,
-      "autoIncrement": false,
-      "default": "(now())",
-      "onUpdateNow": true,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
+      "dimensions": 0,
+      "default": "now()",
       "generated": null,
+      "identity": null,
       "name": "updated_at",
       "entityType": "columns",
+      "schema": "public",
       "table": "run"
     },
     {
       "type": "varchar(36)",
+      "typeSchema": null,
       "notNull": true,
-      "autoIncrement": false,
+      "dimensions": 0,
       "default": null,
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
       "generated": null,
+      "identity": null,
       "name": "id",
       "entityType": "columns",
+      "schema": "public",
       "table": "run_image"
     },
     {
       "type": "varchar(36)",
+      "typeSchema": null,
       "notNull": true,
-      "autoIncrement": false,
+      "dimensions": 0,
       "default": null,
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
       "generated": null,
+      "identity": null,
       "name": "owner_id",
       "entityType": "columns",
+      "schema": "public",
       "table": "run_image"
     },
     {
       "type": "varchar(36)",
+      "typeSchema": null,
       "notNull": true,
-      "autoIncrement": false,
+      "dimensions": 0,
       "default": null,
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
       "generated": null,
+      "identity": null,
       "name": "run_id",
       "entityType": "columns",
+      "schema": "public",
       "table": "run_image"
     },
     {
-      "type": "enum('result','upgrade_history','reward_ledger','other')",
+      "type": "text",
+      "typeSchema": null,
       "notNull": true,
-      "autoIncrement": false,
+      "dimensions": 0,
       "default": null,
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
       "generated": null,
+      "identity": null,
       "name": "section",
       "entityType": "columns",
+      "schema": "public",
       "table": "run_image"
     },
     {
       "type": "varchar(255)",
+      "typeSchema": null,
       "notNull": true,
-      "autoIncrement": false,
+      "dimensions": 0,
       "default": null,
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
       "generated": null,
+      "identity": null,
       "name": "storage_key",
       "entityType": "columns",
+      "schema": "public",
       "table": "run_image"
     },
     {
       "type": "varchar(64)",
+      "typeSchema": null,
       "notNull": true,
-      "autoIncrement": false,
+      "dimensions": 0,
       "default": null,
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
       "generated": null,
+      "identity": null,
       "name": "content_type",
       "entityType": "columns",
+      "schema": "public",
       "table": "run_image"
     },
     {
-      "type": "int",
+      "type": "integer",
+      "typeSchema": null,
       "notNull": true,
-      "autoIncrement": false,
+      "dimensions": 0,
       "default": null,
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
       "generated": null,
+      "identity": null,
       "name": "byte_size",
       "entityType": "columns",
+      "schema": "public",
       "table": "run_image"
     },
     {
-      "type": "int",
+      "type": "integer",
+      "typeSchema": null,
       "notNull": false,
-      "autoIncrement": false,
+      "dimensions": 0,
       "default": null,
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
       "generated": null,
+      "identity": null,
       "name": "width",
       "entityType": "columns",
+      "schema": "public",
       "table": "run_image"
     },
     {
-      "type": "int",
+      "type": "integer",
+      "typeSchema": null,
       "notNull": false,
-      "autoIncrement": false,
+      "dimensions": 0,
       "default": null,
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
       "generated": null,
+      "identity": null,
       "name": "height",
       "entityType": "columns",
+      "schema": "public",
       "table": "run_image"
     },
     {
-      "type": "timestamp",
+      "type": "timestamp(3) with time zone",
+      "typeSchema": null,
       "notNull": true,
-      "autoIncrement": false,
-      "default": "(now())",
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
+      "dimensions": 0,
+      "default": "now()",
       "generated": null,
+      "identity": null,
       "name": "created_at",
       "entityType": "columns",
+      "schema": "public",
       "table": "run_image"
     },
     {
       "type": "varchar(36)",
+      "typeSchema": null,
       "notNull": true,
-      "autoIncrement": false,
+      "dimensions": 0,
       "default": null,
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
       "generated": null,
+      "identity": null,
       "name": "run_id",
       "entityType": "columns",
+      "schema": "public",
       "table": "run_payload"
     },
     {
       "type": "varchar(36)",
+      "typeSchema": null,
       "notNull": true,
-      "autoIncrement": false,
+      "dimensions": 0,
       "default": null,
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
       "generated": null,
+      "identity": null,
       "name": "owner_id",
       "entityType": "columns",
+      "schema": "public",
       "table": "run_payload"
     },
     {
-      "type": "json",
+      "type": "jsonb",
+      "typeSchema": null,
       "notNull": true,
-      "autoIncrement": false,
+      "dimensions": 0,
       "default": null,
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
       "generated": null,
+      "identity": null,
       "name": "raw_payload",
       "entityType": "columns",
+      "schema": "public",
       "table": "run_payload"
     },
     {
       "type": "varchar(128)",
+      "typeSchema": null,
       "notNull": false,
-      "autoIncrement": false,
+      "dimensions": 0,
       "default": null,
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
       "generated": null,
+      "identity": null,
       "name": "llm_model",
       "entityType": "columns",
+      "schema": "public",
       "table": "run_payload"
     },
     {
       "type": "text",
+      "typeSchema": null,
       "notNull": false,
-      "autoIncrement": false,
+      "dimensions": 0,
       "default": null,
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
       "generated": null,
+      "identity": null,
       "name": "source_note",
       "entityType": "columns",
+      "schema": "public",
       "table": "run_payload"
     },
     {
       "type": "varchar(36)",
+      "typeSchema": null,
       "notNull": true,
-      "autoIncrement": false,
-      "default": null,
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
+      "dimensions": 0,
+      "default": "gen_random_uuid()",
       "generated": null,
+      "identity": null,
       "name": "id",
       "entityType": "columns",
+      "schema": "public",
       "table": "session"
     },
     {
-      "type": "timestamp(3)",
+      "type": "timestamp(3) with time zone",
+      "typeSchema": null,
       "notNull": true,
-      "autoIncrement": false,
+      "dimensions": 0,
       "default": null,
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
       "generated": null,
+      "identity": null,
       "name": "expires_at",
       "entityType": "columns",
+      "schema": "public",
       "table": "session"
     },
     {
       "type": "varchar(255)",
+      "typeSchema": null,
       "notNull": true,
-      "autoIncrement": false,
+      "dimensions": 0,
       "default": null,
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
       "generated": null,
+      "identity": null,
       "name": "token",
       "entityType": "columns",
+      "schema": "public",
       "table": "session"
     },
     {
-      "type": "timestamp(3)",
+      "type": "timestamp(3) with time zone",
+      "typeSchema": null,
       "notNull": true,
-      "autoIncrement": false,
-      "default": "(now())",
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
+      "dimensions": 0,
+      "default": "now()",
       "generated": null,
+      "identity": null,
       "name": "created_at",
       "entityType": "columns",
+      "schema": "public",
       "table": "session"
     },
     {
-      "type": "timestamp(3)",
+      "type": "timestamp(3) with time zone",
+      "typeSchema": null,
       "notNull": true,
-      "autoIncrement": false,
-      "default": "(now())",
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
+      "dimensions": 0,
+      "default": "now()",
       "generated": null,
+      "identity": null,
       "name": "updated_at",
       "entityType": "columns",
+      "schema": "public",
       "table": "session"
     },
     {
       "type": "text",
+      "typeSchema": null,
       "notNull": false,
-      "autoIncrement": false,
+      "dimensions": 0,
       "default": null,
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
       "generated": null,
+      "identity": null,
       "name": "ip_address",
       "entityType": "columns",
+      "schema": "public",
       "table": "session"
     },
     {
       "type": "text",
+      "typeSchema": null,
       "notNull": false,
-      "autoIncrement": false,
+      "dimensions": 0,
       "default": null,
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
       "generated": null,
+      "identity": null,
       "name": "user_agent",
       "entityType": "columns",
+      "schema": "public",
       "table": "session"
     },
     {
       "type": "varchar(36)",
+      "typeSchema": null,
       "notNull": true,
-      "autoIncrement": false,
+      "dimensions": 0,
       "default": null,
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
       "generated": null,
+      "identity": null,
       "name": "user_id",
       "entityType": "columns",
+      "schema": "public",
       "table": "session"
     },
     {
       "type": "varchar(36)",
+      "typeSchema": null,
       "notNull": true,
-      "autoIncrement": false,
+      "dimensions": 0,
       "default": null,
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
       "generated": null,
+      "identity": null,
       "name": "id",
       "entityType": "columns",
+      "schema": "public",
       "table": "upgrade_catalog"
     },
     {
       "type": "varchar(191)",
+      "typeSchema": null,
       "notNull": true,
-      "autoIncrement": false,
+      "dimensions": 0,
       "default": null,
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
       "generated": null,
+      "identity": null,
       "name": "canonical_key",
       "entityType": "columns",
+      "schema": "public",
       "table": "upgrade_catalog"
     },
     {
       "type": "varchar(191)",
+      "typeSchema": null,
       "notNull": true,
-      "autoIncrement": false,
+      "dimensions": 0,
       "default": null,
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
       "generated": null,
+      "identity": null,
       "name": "display_name",
       "entityType": "columns",
+      "schema": "public",
       "table": "upgrade_catalog"
     },
     {
-      "type": "enum('contract','opportunity_upgrade')",
+      "type": "text",
+      "typeSchema": null,
       "notNull": true,
-      "autoIncrement": false,
+      "dimensions": 0,
       "default": "'contract'",
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
       "generated": null,
+      "identity": null,
       "name": "kind",
       "entityType": "columns",
+      "schema": "public",
       "table": "upgrade_catalog"
     },
     {
       "type": "boolean",
+      "typeSchema": null,
       "notNull": true,
-      "autoIncrement": false,
+      "dimensions": 0,
       "default": "false",
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
       "generated": null,
+      "identity": null,
       "name": "verified",
       "entityType": "columns",
+      "schema": "public",
       "table": "upgrade_catalog"
     },
     {
       "type": "varchar(36)",
+      "typeSchema": null,
       "notNull": false,
-      "autoIncrement": false,
+      "dimensions": 0,
       "default": null,
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
       "generated": null,
+      "identity": null,
       "name": "first_seen_run_id",
       "entityType": "columns",
+      "schema": "public",
       "table": "upgrade_catalog"
     },
     {
-      "type": "timestamp",
+      "type": "timestamp(3) with time zone",
+      "typeSchema": null,
       "notNull": true,
-      "autoIncrement": false,
-      "default": "(now())",
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
+      "dimensions": 0,
+      "default": "now()",
       "generated": null,
+      "identity": null,
       "name": "created_at",
       "entityType": "columns",
+      "schema": "public",
       "table": "upgrade_catalog"
     },
     {
       "type": "varchar(36)",
+      "typeSchema": null,
       "notNull": true,
-      "autoIncrement": false,
+      "dimensions": 0,
       "default": null,
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
       "generated": null,
+      "identity": null,
       "name": "id",
       "entityType": "columns",
+      "schema": "public",
       "table": "upgrade_entry"
     },
     {
       "type": "varchar(36)",
+      "typeSchema": null,
       "notNull": true,
-      "autoIncrement": false,
+      "dimensions": 0,
       "default": null,
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
       "generated": null,
+      "identity": null,
       "name": "owner_id",
       "entityType": "columns",
+      "schema": "public",
       "table": "upgrade_entry"
     },
     {
       "type": "varchar(36)",
+      "typeSchema": null,
       "notNull": true,
-      "autoIncrement": false,
+      "dimensions": 0,
       "default": null,
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
       "generated": null,
+      "identity": null,
       "name": "run_id",
       "entityType": "columns",
+      "schema": "public",
       "table": "upgrade_entry"
     },
     {
-      "type": "int",
+      "type": "integer",
+      "typeSchema": null,
       "notNull": true,
-      "autoIncrement": false,
+      "dimensions": 0,
       "default": null,
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
       "generated": null,
+      "identity": null,
       "name": "week_index",
       "entityType": "columns",
+      "schema": "public",
       "table": "upgrade_entry"
     },
     {
-      "type": "int",
+      "type": "integer",
+      "typeSchema": null,
       "notNull": true,
-      "autoIncrement": false,
+      "dimensions": 0,
       "default": null,
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
       "generated": null,
+      "identity": null,
       "name": "order_in_week",
       "entityType": "columns",
-      "table": "upgrade_entry"
-    },
-    {
-      "type": "enum('upgrade','reroll')",
-      "notNull": true,
-      "autoIncrement": false,
-      "default": null,
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
-      "generated": null,
-      "name": "entry_type",
-      "entityType": "columns",
-      "table": "upgrade_entry"
-    },
-    {
-      "type": "varchar(36)",
-      "notNull": false,
-      "autoIncrement": false,
-      "default": null,
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
-      "generated": null,
-      "name": "upgrade_catalog_id",
-      "entityType": "columns",
-      "table": "upgrade_entry"
-    },
-    {
-      "type": "int",
-      "notNull": false,
-      "autoIncrement": false,
-      "default": null,
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
-      "generated": null,
-      "name": "upgrade_order",
-      "entityType": "columns",
+      "schema": "public",
       "table": "upgrade_entry"
     },
     {
       "type": "text",
-      "notNull": false,
-      "autoIncrement": false,
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
       "default": null,
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
       "generated": null,
-      "name": "flavor_text",
+      "identity": null,
+      "name": "entry_type",
       "entityType": "columns",
+      "schema": "public",
       "table": "upgrade_entry"
     },
     {
       "type": "varchar(36)",
-      "notNull": true,
-      "autoIncrement": false,
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
       "default": null,
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
       "generated": null,
+      "identity": null,
+      "name": "upgrade_catalog_id",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "upgrade_entry"
+    },
+    {
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "upgrade_order",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "upgrade_entry"
+    },
+    {
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "flavor_text",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "upgrade_entry"
+    },
+    {
+      "type": "varchar(36)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "gen_random_uuid()",
+      "generated": null,
+      "identity": null,
       "name": "id",
       "entityType": "columns",
-      "table": "user"
+      "schema": "public",
+      "table": "users"
     },
     {
       "type": "varchar(255)",
+      "typeSchema": null,
       "notNull": true,
-      "autoIncrement": false,
+      "dimensions": 0,
       "default": null,
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
       "generated": null,
+      "identity": null,
       "name": "name",
       "entityType": "columns",
-      "table": "user"
+      "schema": "public",
+      "table": "users"
     },
     {
       "type": "varchar(255)",
+      "typeSchema": null,
       "notNull": true,
-      "autoIncrement": false,
+      "dimensions": 0,
       "default": null,
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
       "generated": null,
+      "identity": null,
       "name": "email",
       "entityType": "columns",
-      "table": "user"
+      "schema": "public",
+      "table": "users"
     },
     {
       "type": "boolean",
+      "typeSchema": null,
       "notNull": true,
-      "autoIncrement": false,
+      "dimensions": 0,
       "default": "false",
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
       "generated": null,
+      "identity": null,
       "name": "email_verified",
       "entityType": "columns",
-      "table": "user"
-    },
-    {
-      "type": "enum('user','admin')",
-      "notNull": true,
-      "autoIncrement": false,
-      "default": "'user'",
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
-      "generated": null,
-      "name": "role",
-      "entityType": "columns",
-      "table": "user"
+      "schema": "public",
+      "table": "users"
     },
     {
       "type": "text",
-      "notNull": false,
-      "autoIncrement": false,
-      "default": null,
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'user'",
       "generated": null,
+      "identity": null,
+      "name": "role",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "users"
+    },
+    {
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
       "name": "image",
       "entityType": "columns",
-      "table": "user"
+      "schema": "public",
+      "table": "users"
     },
     {
-      "type": "timestamp(3)",
+      "type": "timestamp(3) with time zone",
+      "typeSchema": null,
       "notNull": true,
-      "autoIncrement": false,
-      "default": "(now())",
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
+      "dimensions": 0,
+      "default": "now()",
       "generated": null,
+      "identity": null,
       "name": "created_at",
       "entityType": "columns",
-      "table": "user"
+      "schema": "public",
+      "table": "users"
     },
     {
-      "type": "timestamp(3)",
+      "type": "timestamp(3) with time zone",
+      "typeSchema": null,
       "notNull": true,
-      "autoIncrement": false,
-      "default": "(now())",
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
+      "dimensions": 0,
+      "default": "now()",
       "generated": null,
+      "identity": null,
       "name": "updated_at",
       "entityType": "columns",
-      "table": "user"
+      "schema": "public",
+      "table": "users"
     },
     {
       "type": "varchar(36)",
+      "typeSchema": null,
       "notNull": true,
-      "autoIncrement": false,
-      "default": null,
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
+      "dimensions": 0,
+      "default": "gen_random_uuid()",
       "generated": null,
+      "identity": null,
       "name": "id",
       "entityType": "columns",
+      "schema": "public",
       "table": "verification"
     },
     {
       "type": "varchar(255)",
+      "typeSchema": null,
       "notNull": true,
-      "autoIncrement": false,
+      "dimensions": 0,
       "default": null,
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
       "generated": null,
+      "identity": null,
       "name": "identifier",
       "entityType": "columns",
+      "schema": "public",
       "table": "verification"
     },
     {
       "type": "text",
+      "typeSchema": null,
       "notNull": true,
-      "autoIncrement": false,
+      "dimensions": 0,
       "default": null,
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
       "generated": null,
+      "identity": null,
       "name": "value",
       "entityType": "columns",
+      "schema": "public",
       "table": "verification"
     },
     {
-      "type": "timestamp(3)",
+      "type": "timestamp(3) with time zone",
+      "typeSchema": null,
       "notNull": true,
-      "autoIncrement": false,
+      "dimensions": 0,
       "default": null,
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
       "generated": null,
+      "identity": null,
       "name": "expires_at",
       "entityType": "columns",
+      "schema": "public",
       "table": "verification"
     },
     {
-      "type": "timestamp(3)",
+      "type": "timestamp(3) with time zone",
+      "typeSchema": null,
       "notNull": true,
-      "autoIncrement": false,
-      "default": "(now())",
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
+      "dimensions": 0,
+      "default": "now()",
       "generated": null,
+      "identity": null,
       "name": "created_at",
       "entityType": "columns",
+      "schema": "public",
       "table": "verification"
     },
     {
-      "type": "timestamp(3)",
+      "type": "timestamp(3) with time zone",
+      "typeSchema": null,
       "notNull": true,
-      "autoIncrement": false,
-      "default": "(now())",
-      "onUpdateNow": false,
-      "onUpdateNowFsp": null,
-      "charSet": null,
-      "collation": null,
+      "dimensions": 0,
+      "default": "now()",
       "generated": null,
+      "identity": null,
       "name": "updated_at",
       "entityType": "columns",
+      "schema": "public",
       "table": "verification"
+    },
+    {
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "user_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "concurrently": false,
+      "name": "account_user_id_idx",
+      "entityType": "indexes",
+      "schema": "public",
+      "table": "account"
+    },
+    {
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "status",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "created_at",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "concurrently": false,
+      "name": "analysis_job_status_created_idx",
+      "entityType": "indexes",
+      "schema": "public",
+      "table": "analysis_job"
+    },
+    {
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "owner_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "status",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "concurrently": false,
+      "name": "analysis_job_owner_status_idx",
+      "entityType": "indexes",
+      "schema": "public",
+      "table": "analysis_job"
+    },
+    {
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "catalog_kind",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "alias_key",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": true,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "concurrently": false,
+      "name": "catalog_alias_kind_key_uidx",
+      "entityType": "indexes",
+      "schema": "public",
+      "table": "catalog_alias"
+    },
+    {
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "upgrade_catalog_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "concurrently": false,
+      "name": "catalog_alias_upgrade_target_idx",
+      "entityType": "indexes",
+      "schema": "public",
+      "table": "catalog_alias"
+    },
+    {
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "reward_catalog_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "concurrently": false,
+      "name": "catalog_alias_reward_target_idx",
+      "entityType": "indexes",
+      "schema": "public",
+      "table": "catalog_alias"
+    },
+    {
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "canonical_key",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": true,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "concurrently": false,
+      "name": "reward_catalog_canonical_key_uidx",
+      "entityType": "indexes",
+      "schema": "public",
+      "table": "reward_catalog"
+    },
+    {
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "run_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "concurrently": false,
+      "name": "reward_entry_run_idx",
+      "entityType": "indexes",
+      "schema": "public",
+      "table": "reward_entry"
+    },
+    {
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "owner_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "reward_catalog_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "concurrently": false,
+      "name": "reward_entry_owner_catalog_idx",
+      "entityType": "indexes",
+      "schema": "public",
+      "table": "reward_entry"
+    },
+    {
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "owner_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "played_at",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "concurrently": false,
+      "name": "run_owner_played_at_idx",
+      "entityType": "indexes",
+      "schema": "public",
+      "table": "run"
+    },
+    {
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "owner_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "final_score",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "concurrently": false,
+      "name": "run_owner_final_score_idx",
+      "entityType": "indexes",
+      "schema": "public",
+      "table": "run"
+    },
+    {
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "owner_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "status",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "concurrently": false,
+      "name": "run_owner_status_idx",
+      "entityType": "indexes",
+      "schema": "public",
+      "table": "run"
+    },
+    {
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "owner_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": true,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "concurrently": false,
+      "name": "run_id_owner_uidx",
+      "entityType": "indexes",
+      "schema": "public",
+      "table": "run"
+    },
+    {
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "run_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "concurrently": false,
+      "name": "run_image_run_idx",
+      "entityType": "indexes",
+      "schema": "public",
+      "table": "run_image"
+    },
+    {
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "owner_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "run_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "concurrently": false,
+      "name": "run_image_owner_run_idx",
+      "entityType": "indexes",
+      "schema": "public",
+      "table": "run_image"
+    },
+    {
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "user_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "concurrently": false,
+      "name": "session_user_id_idx",
+      "entityType": "indexes",
+      "schema": "public",
+      "table": "session"
+    },
+    {
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "canonical_key",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": true,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "concurrently": false,
+      "name": "upgrade_catalog_canonical_key_uidx",
+      "entityType": "indexes",
+      "schema": "public",
+      "table": "upgrade_catalog"
+    },
+    {
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "run_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "week_index",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "order_in_week",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": true,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "concurrently": false,
+      "name": "upgrade_entry_run_week_order_uidx",
+      "entityType": "indexes",
+      "schema": "public",
+      "table": "upgrade_entry"
+    },
+    {
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "run_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "upgrade_order",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": true,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "concurrently": false,
+      "name": "upgrade_entry_run_upgrade_order_uidx",
+      "entityType": "indexes",
+      "schema": "public",
+      "table": "upgrade_entry"
+    },
+    {
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "upgrade_catalog_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "week_index",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "concurrently": false,
+      "name": "upgrade_entry_catalog_week_idx",
+      "entityType": "indexes",
+      "schema": "public",
+      "table": "upgrade_entry"
+    },
+    {
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "owner_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "upgrade_catalog_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "concurrently": false,
+      "name": "upgrade_entry_owner_catalog_idx",
+      "entityType": "indexes",
+      "schema": "public",
+      "table": "upgrade_entry"
+    },
+    {
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "identifier",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "concurrently": false,
+      "name": "verification_identifier_idx",
+      "entityType": "indexes",
+      "schema": "public",
+      "table": "verification"
+    },
+    {
+      "nameExplicit": false,
+      "columns": [
+        "user_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "users",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "name": "account_user_id_users_id_fkey",
+      "entityType": "fks",
+      "schema": "public",
+      "table": "account"
+    },
+    {
+      "nameExplicit": true,
+      "columns": [
+        "run_id",
+        "owner_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "run",
+      "columnsTo": [
+        "id",
+        "owner_id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "name": "analysis_job_run_owner_fkey",
+      "entityType": "fks",
+      "schema": "public",
+      "table": "analysis_job"
+    },
+    {
+      "nameExplicit": false,
+      "columns": [
+        "upgrade_catalog_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "upgrade_catalog",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "name": "catalog_alias_upgrade_catalog_id_upgrade_catalog_id_fkey",
+      "entityType": "fks",
+      "schema": "public",
+      "table": "catalog_alias"
+    },
+    {
+      "nameExplicit": false,
+      "columns": [
+        "reward_catalog_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "reward_catalog",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "name": "catalog_alias_reward_catalog_id_reward_catalog_id_fkey",
+      "entityType": "fks",
+      "schema": "public",
+      "table": "catalog_alias"
+    },
+    {
+      "nameExplicit": false,
+      "columns": [
+        "first_seen_run_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "run",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "SET NULL",
+      "name": "reward_catalog_first_seen_run_id_run_id_fkey",
+      "entityType": "fks",
+      "schema": "public",
+      "table": "reward_catalog"
+    },
+    {
+      "nameExplicit": false,
+      "columns": [
+        "reward_catalog_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "reward_catalog",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "RESTRICT",
+      "name": "reward_entry_reward_catalog_id_reward_catalog_id_fkey",
+      "entityType": "fks",
+      "schema": "public",
+      "table": "reward_entry"
+    },
+    {
+      "nameExplicit": true,
+      "columns": [
+        "run_id",
+        "owner_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "run",
+      "columnsTo": [
+        "id",
+        "owner_id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "name": "reward_entry_run_owner_fkey",
+      "entityType": "fks",
+      "schema": "public",
+      "table": "reward_entry"
+    },
+    {
+      "nameExplicit": false,
+      "columns": [
+        "owner_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "users",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "name": "run_owner_id_users_id_fkey",
+      "entityType": "fks",
+      "schema": "public",
+      "table": "run"
+    },
+    {
+      "nameExplicit": true,
+      "columns": [
+        "run_id",
+        "owner_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "run",
+      "columnsTo": [
+        "id",
+        "owner_id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "name": "run_image_run_owner_fkey",
+      "entityType": "fks",
+      "schema": "public",
+      "table": "run_image"
+    },
+    {
+      "nameExplicit": true,
+      "columns": [
+        "run_id",
+        "owner_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "run",
+      "columnsTo": [
+        "id",
+        "owner_id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "name": "run_payload_run_owner_fkey",
+      "entityType": "fks",
+      "schema": "public",
+      "table": "run_payload"
+    },
+    {
+      "nameExplicit": false,
+      "columns": [
+        "user_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "users",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "name": "session_user_id_users_id_fkey",
+      "entityType": "fks",
+      "schema": "public",
+      "table": "session"
+    },
+    {
+      "nameExplicit": false,
+      "columns": [
+        "first_seen_run_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "run",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "SET NULL",
+      "name": "upgrade_catalog_first_seen_run_id_run_id_fkey",
+      "entityType": "fks",
+      "schema": "public",
+      "table": "upgrade_catalog"
+    },
+    {
+      "nameExplicit": false,
+      "columns": [
+        "upgrade_catalog_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "upgrade_catalog",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "RESTRICT",
+      "name": "upgrade_entry_upgrade_catalog_id_upgrade_catalog_id_fkey",
+      "entityType": "fks",
+      "schema": "public",
+      "table": "upgrade_entry"
+    },
+    {
+      "nameExplicit": true,
+      "columns": [
+        "run_id",
+        "owner_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "run",
+      "columnsTo": [
+        "id",
+        "owner_id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "name": "upgrade_entry_run_owner_fkey",
+      "entityType": "fks",
+      "schema": "public",
+      "table": "upgrade_entry"
     },
     {
       "columns": [
         "id"
       ],
-      "name": "PRIMARY",
+      "nameExplicit": false,
+      "name": "account_pkey",
+      "schema": "public",
       "table": "account",
       "entityType": "pks"
     },
@@ -1568,7 +2297,9 @@
       "columns": [
         "run_id"
       ],
-      "name": "PRIMARY",
+      "nameExplicit": false,
+      "name": "analysis_job_pkey",
+      "schema": "public",
       "table": "analysis_job",
       "entityType": "pks"
     },
@@ -1576,7 +2307,9 @@
       "columns": [
         "id"
       ],
-      "name": "PRIMARY",
+      "nameExplicit": false,
+      "name": "catalog_alias_pkey",
+      "schema": "public",
       "table": "catalog_alias",
       "entityType": "pks"
     },
@@ -1584,7 +2317,9 @@
       "columns": [
         "id"
       ],
-      "name": "PRIMARY",
+      "nameExplicit": false,
+      "name": "reward_catalog_pkey",
+      "schema": "public",
       "table": "reward_catalog",
       "entityType": "pks"
     },
@@ -1592,7 +2327,9 @@
       "columns": [
         "id"
       ],
-      "name": "PRIMARY",
+      "nameExplicit": false,
+      "name": "reward_entry_pkey",
+      "schema": "public",
       "table": "reward_entry",
       "entityType": "pks"
     },
@@ -1600,7 +2337,9 @@
       "columns": [
         "id"
       ],
-      "name": "PRIMARY",
+      "nameExplicit": false,
+      "name": "run_pkey",
+      "schema": "public",
       "table": "run",
       "entityType": "pks"
     },
@@ -1608,7 +2347,9 @@
       "columns": [
         "id"
       ],
-      "name": "PRIMARY",
+      "nameExplicit": false,
+      "name": "run_image_pkey",
+      "schema": "public",
       "table": "run_image",
       "entityType": "pks"
     },
@@ -1616,7 +2357,9 @@
       "columns": [
         "run_id"
       ],
-      "name": "PRIMARY",
+      "nameExplicit": false,
+      "name": "run_payload_pkey",
+      "schema": "public",
       "table": "run_payload",
       "entityType": "pks"
     },
@@ -1624,7 +2367,9 @@
       "columns": [
         "id"
       ],
-      "name": "PRIMARY",
+      "nameExplicit": false,
+      "name": "session_pkey",
+      "schema": "public",
       "table": "session",
       "entityType": "pks"
     },
@@ -1632,7 +2377,9 @@
       "columns": [
         "id"
       ],
-      "name": "PRIMARY",
+      "nameExplicit": false,
+      "name": "upgrade_catalog_pkey",
+      "schema": "public",
       "table": "upgrade_catalog",
       "entityType": "pks"
     },
@@ -1640,7 +2387,9 @@
       "columns": [
         "id"
       ],
-      "name": "PRIMARY",
+      "nameExplicit": false,
+      "name": "upgrade_entry_pkey",
+      "schema": "public",
       "table": "upgrade_entry",
       "entityType": "pks"
     },
@@ -1648,689 +2397,176 @@
       "columns": [
         "id"
       ],
-      "name": "PRIMARY",
-      "table": "user",
+      "nameExplicit": false,
+      "name": "users_pkey",
+      "schema": "public",
+      "table": "users",
       "entityType": "pks"
     },
     {
       "columns": [
         "id"
       ],
-      "name": "PRIMARY",
+      "nameExplicit": false,
+      "name": "verification_pkey",
+      "schema": "public",
       "table": "verification",
       "entityType": "pks"
     },
     {
-      "columns": [
-        {
-          "value": "token",
-          "isExpression": false
-        }
-      ],
-      "isUnique": true,
-      "using": null,
-      "algorithm": null,
-      "lock": null,
       "nameExplicit": false,
-      "name": "token_unique",
+      "columns": [
+        "token"
+      ],
+      "nullsNotDistinct": false,
+      "name": "session_token_key",
+      "schema": "public",
       "table": "session",
-      "entityType": "indexes"
+      "entityType": "uniques"
     },
     {
-      "columns": [
-        {
-          "value": "email",
-          "isExpression": false
-        }
-      ],
-      "isUnique": true,
-      "using": null,
-      "algorithm": null,
-      "lock": null,
       "nameExplicit": false,
-      "name": "email_unique",
-      "table": "user",
-      "entityType": "indexes"
+      "columns": [
+        "email"
+      ],
+      "nullsNotDistinct": false,
+      "name": "users_email_key",
+      "schema": "public",
+      "table": "users",
+      "entityType": "uniques"
     },
     {
-      "columns": [
-        {
-          "value": "user_id",
-          "isExpression": false
-        }
-      ],
-      "isUnique": false,
-      "using": null,
-      "algorithm": null,
-      "lock": null,
-      "nameExplicit": true,
-      "name": "account_user_id_idx",
-      "entityType": "indexes",
-      "table": "account"
-    },
-    {
-      "columns": [
-        {
-          "value": "status",
-          "isExpression": false
-        },
-        {
-          "value": "created_at",
-          "isExpression": false
-        }
-      ],
-      "isUnique": false,
-      "using": null,
-      "algorithm": null,
-      "lock": null,
-      "nameExplicit": true,
-      "name": "analysis_job_status_created_idx",
-      "entityType": "indexes",
+      "value": "\"status\" in ('queued', 'running', 'succeeded', 'failed')",
+      "name": "analysis_job_status_check",
+      "entityType": "checks",
+      "schema": "public",
       "table": "analysis_job"
     },
     {
-      "columns": [
-        {
-          "value": "owner_id",
-          "isExpression": false
-        },
-        {
-          "value": "status",
-          "isExpression": false
-        }
-      ],
-      "isUnique": false,
-      "using": null,
-      "algorithm": null,
-      "lock": null,
-      "nameExplicit": true,
-      "name": "analysis_job_owner_status_idx",
-      "entityType": "indexes",
+      "value": "\"attempt_count\" >= 0",
+      "name": "analysis_job_attempt_count_check",
+      "entityType": "checks",
+      "schema": "public",
       "table": "analysis_job"
     },
     {
-      "columns": [
-        {
-          "value": "catalog_kind",
-          "isExpression": false
-        },
-        {
-          "value": "alias_key",
-          "isExpression": false
-        }
-      ],
-      "isUnique": true,
-      "using": null,
-      "algorithm": null,
-      "lock": null,
-      "nameExplicit": true,
-      "name": "catalog_alias_kind_key_uidx",
-      "entityType": "indexes",
+      "value": "(\"catalog_kind\" = 'upgrade' and \"upgrade_catalog_id\" is not null and \"reward_catalog_id\" is null)\n        or (\"catalog_kind\" = 'reward' and \"reward_catalog_id\" is not null and \"upgrade_catalog_id\" is null)",
+      "name": "catalog_alias_kind_target_chk",
+      "entityType": "checks",
+      "schema": "public",
       "table": "catalog_alias"
     },
     {
-      "columns": [
-        {
-          "value": "upgrade_catalog_id",
-          "isExpression": false
-        }
-      ],
-      "isUnique": false,
-      "using": null,
-      "algorithm": null,
-      "lock": null,
-      "nameExplicit": true,
-      "name": "catalog_alias_upgrade_target_idx",
-      "entityType": "indexes",
+      "value": "\"catalog_kind\" in ('upgrade', 'reward')",
+      "name": "catalog_alias_catalog_kind_check",
+      "entityType": "checks",
+      "schema": "public",
       "table": "catalog_alias"
     },
     {
-      "columns": [
-        {
-          "value": "reward_catalog_id",
-          "isExpression": false
-        }
-      ],
-      "isUnique": false,
-      "using": null,
-      "algorithm": null,
-      "lock": null,
-      "nameExplicit": true,
-      "name": "catalog_alias_reward_target_idx",
-      "entityType": "indexes",
+      "value": "\"alias_key\" <> ''",
+      "name": "catalog_alias_alias_key_not_empty",
+      "entityType": "checks",
+      "schema": "public",
       "table": "catalog_alias"
     },
     {
-      "columns": [
-        {
-          "value": "canonical_key",
-          "isExpression": false
-        }
-      ],
-      "isUnique": true,
-      "using": null,
-      "algorithm": null,
-      "lock": null,
-      "nameExplicit": true,
-      "name": "reward_catalog_canonical_key_uidx",
-      "entityType": "indexes",
+      "value": "\"canonical_key\" <> '' and \"display_name\" <> ''",
+      "name": "reward_catalog_names_not_empty",
+      "entityType": "checks",
+      "schema": "public",
       "table": "reward_catalog"
     },
     {
-      "columns": [
-        {
-          "value": "run_id",
-          "isExpression": false
-        }
-      ],
-      "isUnique": false,
-      "using": null,
-      "algorithm": null,
-      "lock": null,
-      "nameExplicit": true,
-      "name": "reward_entry_run_idx",
-      "entityType": "indexes",
+      "value": "\"count\" >= 0 and \"points\" >= 0",
+      "name": "reward_entry_nonneg_check",
+      "entityType": "checks",
+      "schema": "public",
       "table": "reward_entry"
     },
     {
-      "columns": [
-        {
-          "value": "owner_id",
-          "isExpression": false
-        },
-        {
-          "value": "reward_catalog_id",
-          "isExpression": false
-        }
-      ],
-      "isUnique": false,
-      "using": null,
-      "algorithm": null,
-      "lock": null,
-      "nameExplicit": true,
-      "name": "reward_entry_owner_catalog_idx",
-      "entityType": "indexes",
-      "table": "reward_entry"
-    },
-    {
-      "columns": [
-        {
-          "value": "owner_id",
-          "isExpression": false
-        },
-        {
-          "value": "played_at",
-          "isExpression": false
-        }
-      ],
-      "isUnique": false,
-      "using": null,
-      "algorithm": null,
-      "lock": null,
-      "nameExplicit": true,
-      "name": "run_owner_played_at_idx",
-      "entityType": "indexes",
+      "value": "\"status\" in ('draft', 'confirmed')",
+      "name": "run_status_check",
+      "entityType": "checks",
+      "schema": "public",
       "table": "run"
     },
     {
-      "columns": [
-        {
-          "value": "owner_id",
-          "isExpression": false
-        },
-        {
-          "value": "final_score",
-          "isExpression": false
-        }
-      ],
-      "isUnique": false,
-      "using": null,
-      "algorithm": null,
-      "lock": null,
-      "nameExplicit": true,
-      "name": "run_owner_final_score_idx",
-      "entityType": "indexes",
+      "value": "\"source\" in ('file_import', 'paste', 'mcp', 'api', 'screenshot_auto')",
+      "name": "run_source_check",
+      "entityType": "checks",
+      "schema": "public",
       "table": "run"
     },
     {
-      "columns": [
-        {
-          "value": "owner_id",
-          "isExpression": false
-        },
-        {
-          "value": "status",
-          "isExpression": false
-        }
-      ],
-      "isUnique": false,
-      "using": null,
-      "algorithm": null,
-      "lock": null,
-      "nameExplicit": true,
-      "name": "run_owner_status_idx",
-      "entityType": "indexes",
+      "value": "\"days_survived\" >= 0 and \"final_score\" >= 0 and \"aliens_defeated\" >= 0\n        and \"nukes_launched\" >= 0 and \"apocalypse_bonus\" >= 0 and \"reroll_count\" >= 0",
+      "name": "run_metrics_nonneg_check",
+      "entityType": "checks",
+      "schema": "public",
       "table": "run"
     },
     {
-      "columns": [
-        {
-          "value": "id",
-          "isExpression": false
-        },
-        {
-          "value": "owner_id",
-          "isExpression": false
-        }
-      ],
-      "isUnique": true,
-      "using": null,
-      "algorithm": null,
-      "lock": null,
-      "nameExplicit": true,
-      "name": "run_id_owner_uidx",
-      "entityType": "indexes",
-      "table": "run"
-    },
-    {
-      "columns": [
-        {
-          "value": "run_id",
-          "isExpression": false
-        }
-      ],
-      "isUnique": false,
-      "using": null,
-      "algorithm": null,
-      "lock": null,
-      "nameExplicit": true,
-      "name": "run_image_run_idx",
-      "entityType": "indexes",
+      "value": "\"section\" in ('result', 'upgrade_history', 'reward_ledger', 'other')",
+      "name": "run_image_section_check",
+      "entityType": "checks",
+      "schema": "public",
       "table": "run_image"
     },
     {
-      "columns": [
-        {
-          "value": "owner_id",
-          "isExpression": false
-        },
-        {
-          "value": "run_id",
-          "isExpression": false
-        }
-      ],
-      "isUnique": false,
-      "using": null,
-      "algorithm": null,
-      "lock": null,
-      "nameExplicit": true,
-      "name": "run_image_owner_run_idx",
-      "entityType": "indexes",
+      "value": "\"byte_size\" > 0 and \"width\" > 0 and \"height\" > 0",
+      "name": "run_image_size_check",
+      "entityType": "checks",
+      "schema": "public",
       "table": "run_image"
     },
     {
-      "columns": [
-        {
-          "value": "user_id",
-          "isExpression": false
-        }
-      ],
-      "isUnique": false,
-      "using": null,
-      "algorithm": null,
-      "lock": null,
-      "nameExplicit": true,
-      "name": "session_user_id_idx",
-      "entityType": "indexes",
-      "table": "session"
-    },
-    {
-      "columns": [
-        {
-          "value": "canonical_key",
-          "isExpression": false
-        }
-      ],
-      "isUnique": true,
-      "using": null,
-      "algorithm": null,
-      "lock": null,
-      "nameExplicit": true,
-      "name": "upgrade_catalog_canonical_key_uidx",
-      "entityType": "indexes",
-      "table": "upgrade_catalog"
-    },
-    {
-      "columns": [
-        {
-          "value": "run_id",
-          "isExpression": false
-        },
-        {
-          "value": "week_index",
-          "isExpression": false
-        },
-        {
-          "value": "order_in_week",
-          "isExpression": false
-        }
-      ],
-      "isUnique": true,
-      "using": null,
-      "algorithm": null,
-      "lock": null,
-      "nameExplicit": true,
-      "name": "upgrade_entry_run_week_order_uidx",
-      "entityType": "indexes",
-      "table": "upgrade_entry"
-    },
-    {
-      "columns": [
-        {
-          "value": "run_id",
-          "isExpression": false
-        },
-        {
-          "value": "upgrade_order",
-          "isExpression": false
-        }
-      ],
-      "isUnique": true,
-      "using": null,
-      "algorithm": null,
-      "lock": null,
-      "nameExplicit": true,
-      "name": "upgrade_entry_run_upgrade_order_uidx",
-      "entityType": "indexes",
-      "table": "upgrade_entry"
-    },
-    {
-      "columns": [
-        {
-          "value": "upgrade_catalog_id",
-          "isExpression": false
-        },
-        {
-          "value": "week_index",
-          "isExpression": false
-        }
-      ],
-      "isUnique": false,
-      "using": null,
-      "algorithm": null,
-      "lock": null,
-      "nameExplicit": true,
-      "name": "upgrade_entry_catalog_week_idx",
-      "entityType": "indexes",
-      "table": "upgrade_entry"
-    },
-    {
-      "columns": [
-        {
-          "value": "owner_id",
-          "isExpression": false
-        },
-        {
-          "value": "upgrade_catalog_id",
-          "isExpression": false
-        }
-      ],
-      "isUnique": false,
-      "using": null,
-      "algorithm": null,
-      "lock": null,
-      "nameExplicit": true,
-      "name": "upgrade_entry_owner_catalog_idx",
-      "entityType": "indexes",
-      "table": "upgrade_entry"
-    },
-    {
-      "columns": [
-        {
-          "value": "identifier",
-          "isExpression": false
-        }
-      ],
-      "isUnique": false,
-      "using": null,
-      "algorithm": null,
-      "lock": null,
-      "nameExplicit": true,
-      "name": "verification_identifier_idx",
-      "entityType": "indexes",
-      "table": "verification"
-    },
-    {
-      "columns": [
-        "user_id"
-      ],
-      "tableTo": "user",
-      "columnsTo": [
-        "id"
-      ],
-      "onUpdate": "NO ACTION",
-      "onDelete": "CASCADE",
-      "nameExplicit": false,
-      "name": "account_user_id_user_id_fkey",
-      "entityType": "fks",
-      "table": "account"
-    },
-    {
-      "columns": [
-        "run_id",
-        "owner_id"
-      ],
-      "tableTo": "run",
-      "columnsTo": [
-        "id",
-        "owner_id"
-      ],
-      "onUpdate": "NO ACTION",
-      "onDelete": "CASCADE",
-      "nameExplicit": true,
-      "name": "analysis_job_run_owner_fkey",
-      "entityType": "fks",
-      "table": "analysis_job"
-    },
-    {
-      "columns": [
-        "upgrade_catalog_id"
-      ],
-      "tableTo": "upgrade_catalog",
-      "columnsTo": [
-        "id"
-      ],
-      "onUpdate": "NO ACTION",
-      "onDelete": "CASCADE",
-      "nameExplicit": false,
-      "name": "catalog_alias_upgrade_catalog_id_upgrade_catalog_id_fkey",
-      "entityType": "fks",
-      "table": "catalog_alias"
-    },
-    {
-      "columns": [
-        "reward_catalog_id"
-      ],
-      "tableTo": "reward_catalog",
-      "columnsTo": [
-        "id"
-      ],
-      "onUpdate": "NO ACTION",
-      "onDelete": "CASCADE",
-      "nameExplicit": false,
-      "name": "catalog_alias_reward_catalog_id_reward_catalog_id_fkey",
-      "entityType": "fks",
-      "table": "catalog_alias"
-    },
-    {
-      "columns": [
-        "first_seen_run_id"
-      ],
-      "tableTo": "run",
-      "columnsTo": [
-        "id"
-      ],
-      "onUpdate": "NO ACTION",
-      "onDelete": "SET NULL",
-      "nameExplicit": false,
-      "name": "reward_catalog_first_seen_run_id_run_id_fkey",
-      "entityType": "fks",
-      "table": "reward_catalog"
-    },
-    {
-      "columns": [
-        "reward_catalog_id"
-      ],
-      "tableTo": "reward_catalog",
-      "columnsTo": [
-        "id"
-      ],
-      "onUpdate": "NO ACTION",
-      "onDelete": "RESTRICT",
-      "nameExplicit": false,
-      "name": "reward_entry_reward_catalog_id_reward_catalog_id_fkey",
-      "entityType": "fks",
-      "table": "reward_entry"
-    },
-    {
-      "columns": [
-        "run_id",
-        "owner_id"
-      ],
-      "tableTo": "run",
-      "columnsTo": [
-        "id",
-        "owner_id"
-      ],
-      "onUpdate": "NO ACTION",
-      "onDelete": "CASCADE",
-      "nameExplicit": true,
-      "name": "reward_entry_run_owner_fkey",
-      "entityType": "fks",
-      "table": "reward_entry"
-    },
-    {
-      "columns": [
-        "owner_id"
-      ],
-      "tableTo": "user",
-      "columnsTo": [
-        "id"
-      ],
-      "onUpdate": "NO ACTION",
-      "onDelete": "CASCADE",
-      "nameExplicit": false,
-      "name": "run_owner_id_user_id_fkey",
-      "entityType": "fks",
-      "table": "run"
-    },
-    {
-      "columns": [
-        "run_id",
-        "owner_id"
-      ],
-      "tableTo": "run",
-      "columnsTo": [
-        "id",
-        "owner_id"
-      ],
-      "onUpdate": "NO ACTION",
-      "onDelete": "CASCADE",
-      "nameExplicit": true,
-      "name": "run_image_run_owner_fkey",
-      "entityType": "fks",
-      "table": "run_image"
-    },
-    {
-      "columns": [
-        "run_id",
-        "owner_id"
-      ],
-      "tableTo": "run",
-      "columnsTo": [
-        "id",
-        "owner_id"
-      ],
-      "onUpdate": "NO ACTION",
-      "onDelete": "CASCADE",
-      "nameExplicit": true,
-      "name": "run_payload_run_owner_fkey",
-      "entityType": "fks",
+      "value": "jsonb_typeof(\"raw_payload\") = 'object'",
+      "name": "run_payload_raw_payload_object_check",
+      "entityType": "checks",
+      "schema": "public",
       "table": "run_payload"
     },
     {
-      "columns": [
-        "user_id"
-      ],
-      "tableTo": "user",
-      "columnsTo": [
-        "id"
-      ],
-      "onUpdate": "NO ACTION",
-      "onDelete": "CASCADE",
-      "nameExplicit": false,
-      "name": "session_user_id_user_id_fkey",
-      "entityType": "fks",
-      "table": "session"
-    },
-    {
-      "columns": [
-        "first_seen_run_id"
-      ],
-      "tableTo": "run",
-      "columnsTo": [
-        "id"
-      ],
-      "onUpdate": "NO ACTION",
-      "onDelete": "SET NULL",
-      "nameExplicit": false,
-      "name": "upgrade_catalog_first_seen_run_id_run_id_fkey",
-      "entityType": "fks",
+      "value": "\"kind\" in ('contract', 'opportunity_upgrade')",
+      "name": "upgrade_catalog_kind_check",
+      "entityType": "checks",
+      "schema": "public",
       "table": "upgrade_catalog"
     },
     {
-      "columns": [
-        "upgrade_catalog_id"
-      ],
-      "tableTo": "upgrade_catalog",
-      "columnsTo": [
-        "id"
-      ],
-      "onUpdate": "NO ACTION",
-      "onDelete": "RESTRICT",
-      "nameExplicit": false,
-      "name": "upgrade_entry_upgrade_catalog_id_upgrade_catalog_id_fkey",
-      "entityType": "fks",
-      "table": "upgrade_entry"
-    },
-    {
-      "columns": [
-        "run_id",
-        "owner_id"
-      ],
-      "tableTo": "run",
-      "columnsTo": [
-        "id",
-        "owner_id"
-      ],
-      "onUpdate": "NO ACTION",
-      "onDelete": "CASCADE",
-      "nameExplicit": true,
-      "name": "upgrade_entry_run_owner_fkey",
-      "entityType": "fks",
-      "table": "upgrade_entry"
-    },
-    {
-      "value": "(`catalog_alias`.`catalog_kind` = 'upgrade' and `catalog_alias`.`upgrade_catalog_id` is not null and `catalog_alias`.`reward_catalog_id` is null)\n        or (`catalog_alias`.`catalog_kind` = 'reward' and `catalog_alias`.`reward_catalog_id` is not null and `catalog_alias`.`upgrade_catalog_id` is null)",
-      "name": "catalog_alias_kind_target_chk",
+      "value": "\"canonical_key\" <> '' and \"display_name\" <> ''",
+      "name": "upgrade_catalog_names_not_empty",
       "entityType": "checks",
-      "table": "catalog_alias"
+      "schema": "public",
+      "table": "upgrade_catalog"
     },
     {
-      "value": "(`upgrade_entry`.`entry_type` = 'upgrade' and `upgrade_entry`.`upgrade_catalog_id` is not null and `upgrade_entry`.`upgrade_order` is not null)\n        or (`upgrade_entry`.`entry_type` = 'reroll' and `upgrade_entry`.`upgrade_catalog_id` is null and `upgrade_entry`.`upgrade_order` is null)",
+      "value": "(\"entry_type\" = 'upgrade' and \"upgrade_catalog_id\" is not null and \"upgrade_order\" is not null)\n        or (\"entry_type\" = 'reroll' and \"upgrade_catalog_id\" is null and \"upgrade_order\" is null)",
       "name": "upgrade_entry_type_target_chk",
       "entityType": "checks",
+      "schema": "public",
       "table": "upgrade_entry"
+    },
+    {
+      "value": "\"entry_type\" in ('upgrade', 'reroll')",
+      "name": "upgrade_entry_entry_type_check",
+      "entityType": "checks",
+      "schema": "public",
+      "table": "upgrade_entry"
+    },
+    {
+      "value": "\"week_index\" >= 1 and \"order_in_week\" >= 1 and \"upgrade_order\" >= 1",
+      "name": "upgrade_entry_positions_check",
+      "entityType": "checks",
+      "schema": "public",
+      "table": "upgrade_entry"
+    },
+    {
+      "value": "\"role\" in ('user', 'admin')",
+      "name": "users_role_check",
+      "entityType": "checks",
+      "schema": "public",
+      "table": "users"
     }
   ],
   "renames": []

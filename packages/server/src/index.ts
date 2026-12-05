@@ -10,16 +10,13 @@ import { createGracefulShutdown } from './lib/graceful-shutdown'
 const port = Number(process.env.PORT ?? 4000)
 
 // 停止の合図で、処理中のリクエスト（ハンドラと応答の書き出し）を終えてから DB のプールを閉じて終了する。
-// `client` は mysql2 の callback 版の Pool で `end()` は void を返すので、callback を Promise に包む。
+// `client` は node-postgres の Pool で、`end()` は Promise を返す。
 // database の `shutdown()`（src/shutdown.ts）は自分で exit する一発限りの CLI 用なので使わない
 const shutdown = createGracefulShutdown({
   closers: [
     {
       name: 'db',
-      close: () =>
-        new Promise<void>((resolve, reject) =>
-          client.end((error) => (error ? reject(error) : resolve())),
-        ),
+      close: () => client.end(),
     },
   ],
 })

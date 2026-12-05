@@ -13,6 +13,7 @@ import {
   analysisJob,
   catalogAlias,
   db,
+  pgErrorCode,
   rewardCatalog,
   rewardEntry,
   run,
@@ -53,10 +54,11 @@ export type Tx = Parameters<Parameters<typeof db.transaction>[0]>[0]
  * **既知・別名の探索はロック読み取り**（`FOR UPDATE`）で行う。カタログ行は管理 API のマージ・
  * 孤児削除で消えうるため（catalog-admin.ts）、非ロック読みだと 2 つ壊れる:
  *   1. 見つけた id が、コミット前にマージで削除され、後続の *_entry 挿入が FK 違反で落ちる。
- *   2. REPEATABLE READ の非ロック読みはトランザクション開始時のスナップショットを見るため、
- *      直前に commit されたマージの alias が見えず、統合先へ名寄せできない。
- * ロック読みは常に最新のコミット済み版を読み、行を掴んでいる間は削除もブロックする
+ *   2. 行を掴まないと、読んだ後・挿入の前にマージが commit して alias が張り替わっても気づけない。
+ * ロック読みは最新のコミット済み版を読み、行を掴んでいる間は削除もブロックする
  * （＝マージ側の `FOR UPDATE` が待つ。どちらが先でも整合する）。
+ * Postgres（READ COMMITTED）では、待った行が相手の commit で消えていればその行は返らない（空になる）。
+ * そのときは次の別名の探索に進み、マージが張った alias で統合先へ名寄せされる（prd/09 §5.1）。
  */
 async function resolveUpgradeCatalogId(tx: Tx, key: string, runId: string): Promise<string> {
   const existing = await tx
@@ -92,7 +94,8 @@ async function resolveUpgradeCatalogId(tx: Tx, key: string, runId: string): Prom
   }
 
   // 原子的な insert-or-get。同一未知名を含む run が同時保存されても一意制約違反で落とさない。
-  // 競合時の set は canonical_key 自身への no-op（既存の display_name/first_seen を壊さない）。
+  // 競合時は何もしない（既存の display_name/first_seen を壊さない）。相手が未 commit なら、
+  // Postgres の INSERT … ON CONFLICT は相手の終了を待ってから判定する。
   await tx
     .insert(upgradeCatalog)
     .values({
@@ -102,9 +105,9 @@ async function resolveUpgradeCatalogId(tx: Tx, key: string, runId: string): Prom
       verified: false, // unverified 自動登録。人手 verify/マージで育てる。
       firstSeenRunId: runId,
     })
-    .onDuplicateKeyUpdate({ set: { canonicalKey: key } })
-  // 再取得はロック読み取り（FOR UPDATE）。REPEATABLE READ の非ロック読みはトランザクション開始時
-  // スナップショットを見るため、同時保存で他トランザクションが commit した行が見えず空になり得る。
+    .onConflictDoNothing({ target: upgradeCatalog.canonicalKey })
+  // 再取得はロック読み取り（FOR UPDATE）。挿入した（または相手が commit した）行を掴み、
+  // この保存が終わるまでマージ・孤児削除で消されないようにする。
   const inserted = await tx
     .select({ id: upgradeCatalog.id })
     .from(upgradeCatalog)
@@ -157,7 +160,7 @@ async function resolveRewardCatalogId(tx: Tx, key: string, runId: string): Promi
       verified: false,
       firstSeenRunId: runId,
     })
-    .onDuplicateKeyUpdate({ set: { canonicalKey: key } })
+    .onConflictDoNothing({ target: rewardCatalog.canonicalKey })
   // 再取得はロック読み取り（upgrade 側と同じ理由）。
   const inserted = await tx
     .select({ id: rewardCatalog.id })
@@ -177,8 +180,11 @@ function mustGet(map: Map<string, string>, key: string): string {
   return id
 }
 
-/** InnoDB のデッドロック(1213)・ロック待ちタイムアウト(1205)は限定的に再試行する。 */
-const RETRYABLE_ERRNOS = new Set([1213, 1205])
+/**
+ * デッドロック（SQLSTATE 40P01）は限定的に再試行する。
+ * ロック待ちのタイムアウト（55P03）は `lock_timeout` を設定しない限り起きないので対象にしない（prd/09 §5.1）。
+ */
+const RETRYABLE_SQLSTATES = new Set(['40P01'])
 
 export async function withDeadlockRetry<T>(fn: () => Promise<T>, attempts = 3): Promise<T> {
   let lastErr: unknown
@@ -186,8 +192,9 @@ export async function withDeadlockRetry<T>(fn: () => Promise<T>, attempts = 3): 
     try {
       return await fn()
     } catch (e) {
-      const errno = (e as { errno?: number }).errno
-      if (errno !== undefined && RETRYABLE_ERRNOS.has(errno)) {
+      // drizzle はドライバのエラーを包むので、cause を辿って SQLSTATE を見る。
+      const code = pgErrorCode(e)
+      if (code !== undefined && RETRYABLE_SQLSTATES.has(code)) {
         lastErr = e // 犠牲になった側はロールバック済み。runId 再利用で再試行して問題ない。
         continue
       }
@@ -377,7 +384,7 @@ export async function updateRunRecord(
       await tx
         .insert(runPayload)
         .values({ runId, ownerId, rawPayload: record })
-        .onDuplicateKeyUpdate({ set: { rawPayload: record } })
+        .onConflictDoUpdate({ target: runPayload.runId, set: { rawPayload: record } })
 
       await tx
         .delete(upgradeEntry)
