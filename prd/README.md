@@ -22,7 +22,7 @@ Utopia Must Fall のプレイ結果（スコア / アップグレード取得履
 
 - フルスタック TypeScript の pnpm monorepo: `shared` / `database` / `server` / `web` / `worker`
   （worker はスクショ自動解析。compose 外・分離実行環境）。
-- Postgres 18（[09](./09-postgres.md)。本番は切り替え前で MySQL）/ Hono(RPC) / Drizzle 1.0 RC / better-auth(Google) / Vite+React19+TanStack Router+Tailwind。
+- Postgres 18（[09](./09-postgres.md)。本番も 2026-12-05 から）/ Hono(RPC) / Drizzle 1.0 RC / better-auth(Google) / Vite+React19+TanStack Router+Tailwind。
 - docker compose watch / Biome / Vitest。
 - 設計の柱: **`shared` を中心契約（Zod 単一真実）**にして全投入ルートを収束させる。
 
@@ -36,4 +36,4 @@ Utopia Must Fall のプレイ結果（スコア / アップグレード取得履
 6. [06-analysis.md](./06-analysis.md) — 分析機能
 7. [07-roadmap.md](./07-roadmap.md) — フェーズ分け
 8. [08-catalog-lifecycle.md](./08-catalog-lifecycle.md) — カタログの verify 手続き / 孤児掃除 / 管理 UI のスコープ
-9. [09-postgres.md](./09-postgres.md) — MySQL → Postgres 18 への移行（設計・移行本体の実装中）
+9. [09-postgres.md](./09-postgres.md) — MySQL → Postgres 18 への移行（2026-12-05 に切り替え済み。後片付けが残る）

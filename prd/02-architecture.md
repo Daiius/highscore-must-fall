@@ -28,7 +28,7 @@
 | 領域 | 採用 | 備考 |
 |---|---|---|
 | 言語 | TypeScript（ESM, strict） | 全パッケージ共通。`tsconfig.base.json` を extends |
-| DB | **Postgres 18**（[09](./09-postgres.md)。本番は切り替えまで MySQL） | self-host 環境あり（ほかのプロジェクトと同じインスタンスに同居） |
+| DB | **Postgres 18**（[09](./09-postgres.md)。本番も 2026-12-05 から） | self-host 環境あり（ほかのプロジェクトと同じインスタンスに同居） |
 | ORM | **Drizzle ORM 1.0 RC** | 最新 RC を catalog で exact pin（→ §6） |
 | API | **Hono（Hono RPC）** | 型安全な RPC で web と server を接続 |
 | 認証 | **better-auth**（Google OAuth） | [05](./05-auth-and-privacy.md) |
