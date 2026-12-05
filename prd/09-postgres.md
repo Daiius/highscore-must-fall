@@ -306,10 +306,11 @@ girls-side の記録（§7.4）にならい、**追従を版の固定（pin）�
 
 ### 7.3 戻し方
 
-- 🔒 MySQL には書かないので、**前のイメージに戻せば元どおり動く**。env の `DB_HOST` / `MYSQL_*` は残してあるので、自動の切り戻しでもそのまま動く
+- 🔒 MySQL には書かないので、**前のイメージに戻せば元どおり動く**。env の `DB_HOST` / `MYSQL_*` を残している間は、自動の切り戻しでもそのまま動く。
+  ただし戻せるのは、その env と MySQL の DB が残っている間だけ（後片付けで所有者が消すまで。消した後は dump から MySQL を作り直さないと戻せない）
 - ⚠ **戻すと、切り替え後に Postgres へ書かれたデータは失われる**。戻すなら早いうちに判断する
 - 戻したあとにやり直すときは、Postgres の DATABASE を作り直して 7.1 の 2 から流す（§6.1 の「空でなければ中止」に当たるため）。
-  移行エントリは後片付けで外したので、切り替えたときのイメージ `ghcr.io/daiius/highscore-must-fall-server:sha-75b369136a3a72988d098b0be923669864ceae7b` の `/app/migrate-from-mysql.js` を使う
+  移行エントリは後片付けで外したので、切り替えたときのイメージ `ghcr.io/daiius/highscore-must-fall-server:sha-75b369136a3a72988d098b0be923669864ceae7b` の `/app/migrate-from-mysql.js` を使う（MySQL の DB と `MYSQL_*` が残っていることが前提）
 - **1 週間ほど普段どおり動いて問題がなければ、MySQL の DB を消す**（dump は手元に残す）
 
 ## 8. dev とテスト
