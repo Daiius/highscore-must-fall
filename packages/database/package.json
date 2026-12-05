@@ -7,22 +7,19 @@
   "exports": {
     ".": "./src/index.ts",
     "./connection": "./src/connection.ts",
-    "./provision": "./src/provision.ts",
-    "./mysql-migration": "./src/mysql-migration/write.ts"
+    "./provision": "./src/provision.ts"
   },
   "scripts": {
     "build": "tsx esbuild.config.ts",
     "typecheck": "tsc --noEmit",
     "provision": "tsx provision.ts",
     "migrate": "tsx migrate.ts",
-    "migrate-from-mysql": "tsx migrate-from-mysql.ts",
     "generate": "drizzle-kit generate",
     "seed": "tsx src/seed.ts"
   },
   "dependencies": {
     "drizzle-orm": "catalog:",
     "drizzle-zod": "catalog:",
-    "mysql2": "catalog:",
     "pg": "catalog:",
     "shared": "workspace:*"
   },

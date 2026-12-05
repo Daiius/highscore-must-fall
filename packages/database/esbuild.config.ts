@@ -5,12 +5,11 @@
 // 外部から流す方式は「手元にある SQL を、本番で動いているイメージへ流す」ことになり、
 // 両者がずれても何も警告されない。同じイメージの中身ならずれが原理的に起きない。
 //
-// エントリは 4 つ。どれも packages/server/Dockerfile.prod が runtime へ COPY する:
+// エントリは 3 つ。どれも packages/server/Dockerfile.prod が runtime へ COPY する:
 //
 //   provision.ts … DATABASE とロールの用意（superuser で流す。冪等。prd/09 §2.1）
 //   migrate.ts   … マイグレーションの適用（drizzle-orm の migrator）
 //   src/seed.ts  … 初期カタログの投入（冪等な upsert）
-//   migrate-from-mysql.ts … MySQL からのデータ移行（一度きり。prd/09 §6。後片付けの PR で外す）
 //
 // server 側のバンドル（packages/server/esbuild.config.ts）とは別物で、同じ設定を共有しない。
 // **どちらも `pnpm -r build`（ルートの build）で回る**ので、検証チェーンの変更は要らない。
@@ -28,7 +27,6 @@ await build({
     provision: './provision.ts',
     migrate: './migrate.ts',
     seed: './src/seed.ts',
-    'migrate-from-mysql': './migrate-from-mysql.ts',
   },
   outdir: './dist',
   bundle: true,
@@ -51,6 +49,4 @@ await build({
   },
 })
 
-console.log(
-  '[esbuild] dist/provision.js, dist/migrate.js, dist/seed.js, dist/migrate-from-mysql.js を生成しました',
-)
+console.log('[esbuild] dist/provision.js, dist/migrate.js, dist/seed.js を生成しました')

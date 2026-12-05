@@ -4,8 +4,7 @@
 //   - server ロール（DML のみ）… 常駐の server。`PG_USER` / `PG_PASSWORD`
 //   - 管理ロール（DDL）     … migrate / seed（とデータ移行）。`PG_ADMIN_USER` / `PG_ADMIN_PASSWORD`
 //
-// 🔒 変数名は MySQL の頃（`DB_HOST` / `MYSQL_*`）と衝突させない（§2.2）。切り替えの前に本番の env へ
-// 両方を並べて置き、新旧どちらのイメージが動いても自分の変数を読めるようにするため。
+// 変数名が MySQL の頃（`DB_HOST` / `MYSQL_*`）と違うのは、切り替えの間に本番の env へ両方を並べたため（§2.2）。
 // ⚠ libpq 標準の `PGHOST` などは使わない。node-postgres が**暗黙に読む**ので、設定し忘れても
 // 別の値で繋がってしまう。下で user / password を明示し、未設定なら throw する。
 
