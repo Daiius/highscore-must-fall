@@ -1,7 +1,7 @@
 # 09. Postgres への移行
 
 本章は、DB を MySQL から **Postgres 18** へ移す設計を定める。
-**状態**（2026-12-05）: 🛠 **移行本体（§9 の 2・#60）とデータ移行エントリ（§9 の 3）を実装済み・切り替え待ち**（dev は Postgres で動き、dev の旧 MySQL から移す練習も済んだ）。本番の切り替え（§7）はこれから。
+**状態**（2026-12-05）: ✅ **本番を Postgres に切り替えた**（移行本体 #60・データ移行エントリ #61。記録は §10.2）。残りは後片付け（§9 の 5。2026-12-12 ごろ）。
 
 所有者の別のプロジェクト 2 つ（seseraki・girls-side-analysis）で、同じ構成（drizzle-orm 1.0 RC・better-auth・node-postgres・Postgres 18）を
 すでに移している。そこで確かめた事実と踏んだ罠を前提にする。ただし**このリポジトリの形に当てはまるかは、実 DB のテストで確かめ直す**（§8）。
@@ -362,9 +362,7 @@ provision → migrate → 移行の dry-run → apply → 二重実行 → seed 
 
 ## 10. 未決
 
-- 本番の `PG_POOL_MAX` と、同居先の `max_connections`（今は 100）の配分（所有者と決める）
-- ロール名・DATABASE 名（所有者と決める）
-- 切り替えの日時と段取り（§7。所有者と決める）
+- 同居先の `max_connections`（今は 100）の配分（`PG_POOL_MAX` は既定の 5 で切り替えた。同居するプロジェクトが増えたら見直す）
 - §4.2 の「確かめずに入れない候補」
 
 ### 10.1 移行本体で決めたこと（2026-12-05）
@@ -374,6 +372,16 @@ provision → migrate → 移行の dry-run → apply → 二重実行 → seed 
 - `database` を import するだけの単体テストは、DB の env が無くても落ちない（`VITEST` のときだけ接続設定の検査を緩める。接続は最初のクエリまで張られない）
 - dev の `db:push`（drizzle-kit push）は外した。トリガーを作らないので、dev も `db:migrate` に一本化する（seseraki と同じ）
 - `shared` の日時の範囲のエラーメッセージから「MySQL DATETIME」の語を外した（値は変えない。§3.7）
+
+### 10.2 切り替えの記録（2026-12-05）
+
+- ロール名・DATABASE 名は同居先の規則に合わせた: `highscore_must_fall` / `highscore_must_fall_admin` / `highscore_must_fall_server`（所有者の判断）。
+  `PG_POOL_MAX` は既定の 5。env は `.env.highscore-must-fall-server` に `PG_*` を足し、管理ロールは `.env.highscore-must-fall-admin` に置いた
+- 所有者が本番の env を書き、それ以外（provision・migrate・dry-run・切り替え）はエージェントが ssh で流した。#60・#61 はこの切り替えでマージした
+- ⚠ `vps-swap.sh` は入れ替えの前に今のコンテナの確認を通すので、server を止めた後には使えない。切り替えでは、タグを付ける → 固定を外す →
+  `docker compose up` を手で流した
+- ⚠ 確認の出力に env のパスワードが出てしまい、所有者が Postgres のパスワードをローテーションした。env を確かめるときは、値を出さずに長さだけを出す
+- 後: 本番の server は `75b3691`。所有者がログインできることを確かめた
 
 ## 11. 移行の後（検討）
 

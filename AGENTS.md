@@ -23,8 +23,8 @@
 - マイグレーションは**古い server でも動く形（足すだけ）**にし、**先に本番へ流してからマージする**。
   マージすると新しい server が先に出るため、順序が逆だと新しい server が古いスキーマの上で動く。
   切り戻したときも、戻した server が新しいスキーマの上で動けるようにしておく。
-  - **例外**: MySQL → Postgres の移行本体とデータ移行エントリ（[prd/09](./prd/09-postgres.md) §9 の 2・3）は足すだけにできないので、
-    **切り替えまでマージせず、[prd/09](./prd/09-postgres.md) §7 の段取りに従う**。
+  - MySQL → Postgres の移行本体とデータ移行エントリ（[prd/09](./prd/09-postgres.md) §9 の 2・3）は足すだけにできない例外だったので、
+    §7 の段取りで切り替えと同時にマージした（2026-12-05 に切り替え済み。この項は後片付けで消す）。
 - 本番の版は `GET /api/version` の `commit` で確かめる（[prd/02](./prd/02-architecture.md) §9.3）。web は配信される `/version.json`（Actions で作ったものだけが持つ）。
   **おかしいときの戻し方（VPS での切り戻し）は所有者の作業。エージェントは VPS に触らない。**
 - server は停止の合図（SIGTERM / SIGINT）で処理中のリクエストを返し切ってから終了する（上限 7.5 秒。停止の猶予 10 秒に収める）。
@@ -50,14 +50,14 @@
 | [prd/06-analysis.md](./prd/06-analysis.md) | MVP 記述分析 / Phase2 相関分析 |
 | [prd/07-roadmap.md](./prd/07-roadmap.md) | フェーズ分け |
 | [prd/08-catalog-lifecycle.md](./prd/08-catalog-lifecycle.md) | カタログの verify 手続き / evidence / 孤児掃除 / 管理 UI のスコープ / bot 誤読への対処 |
-| [prd/09-postgres.md](./prd/09-postgres.md) | MySQL → Postgres 18 への移行（移行本体の実装中）/ 型 / 日時の列ごとの解釈 / データ移行 / 切り替え |
+| [prd/09-postgres.md](./prd/09-postgres.md) | MySQL → Postgres 18 への移行（2026-12-05 に切り替え済み。後片付けが残る）/ 型 / 日時の列ごとの解釈 / データ移行 / 切り替え |
 
 > 仕様策定の経緯（grill ログ）: [`prd/_grilling/decisions.md`](./prd/_grilling/decisions.md)
 
 ## 技術スタック / 構成
 
 - フルスタック TypeScript の **pnpm monorepo**。
-- **DB**: Postgres 18（[prd/09](./prd/09-postgres.md)。本番は切り替えまで MySQL）/ **API**: Hono(RPC) / **ORM**: Drizzle ORM 1.0 RC / **Auth**: better-auth(Google OAuth)
+- **DB**: Postgres 18（[prd/09](./prd/09-postgres.md)。本番も 2026-12-05 から）/ **API**: Hono(RPC) / **ORM**: Drizzle ORM 1.0 RC / **Auth**: better-auth(Google OAuth)
 - **Front**: Vite + React 19 + TanStack Router + TailwindCSS
 - **開発環境**: docker compose watch（bind mount 最小）/ **Lint+Format**: Biome / **Test**: Vitest
 - **Git hooks**: git 2.55+ の config ベース hooks（`.githooks.gitconfig` + `.githooks/`、`pnpm install` で有効化）。**git >= 2.55 前提**。
