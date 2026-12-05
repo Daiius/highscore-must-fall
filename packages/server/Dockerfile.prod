@@ -93,9 +93,6 @@ COPY --from=build /deploy/node_modules/semver      ./node_modules/semver
 COPY --from=build /workspace/packages/database/dist/provision.js ./provision.js
 COPY --from=build /workspace/packages/database/dist/migrate.js ./migrate.js
 COPY --from=build /workspace/packages/database/dist/seed.js    ./seed.js
-# MySQL からのデータ移行（一度きり。prd/09 §6・§7）。後片付けの PR（§9 の 5）で外す。
-#   command: ["node", "/app/migrate-from-mysql.js"]（既定 dry-run。env に MIGRATE_APPLY=1 で COMMIT）
-COPY --from=build /workspace/packages/database/dist/migrate-from-mysql.js ./migrate-from-mysql.js
 
 # 生成済みの SQL。**バンドルには含まれない**（migrator が実行時に fs で読むため）。
 # ⚠ ここを忘れると、マイグレーションを流すまで気づけない。

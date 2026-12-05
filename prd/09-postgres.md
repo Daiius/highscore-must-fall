@@ -1,7 +1,9 @@
 # 09. Postgres への移行
 
 本章は、DB を MySQL から **Postgres 18** へ移す設計を定める。
-**状態**（2026-12-05）: ✅ **本番を Postgres に切り替えた**（移行本体 #60・データ移行エントリ #61。記録は §10.2）。残りは後片付け（§9 の 5。2026-12-12 ごろ）。
+**状態**（2026-12-05）: ✅ **本番を Postgres に切り替えた**（移行本体 #60・データ移行エントリ #61。記録は §10.2）。
+後片付け（§9 の 5）のうちリポジトリ側は 2026-12-06 に済ませた（データ移行エントリ・`mysql2`・dev の `db-mysql` を外した）。
+本番の env の `DB_HOST` / `MYSQL_*` と MySQL の DB は所有者が片付ける（dump は残す）。§6 以降は移行の記録として残す。
 
 所有者の別のプロジェクト 2 つ（seseraki・girls-side-analysis）で、同じ構成（drizzle-orm 1.0 RC・better-auth・node-postgres・Postgres 18）を
 すでに移している。そこで確かめた事実と踏んだ罠を前提にする。ただし**このリポジトリの形に当てはまるかは、実 DB のテストで確かめ直す**（§8）。
@@ -65,7 +67,7 @@
 | `PG_USER` / `PG_PASSWORD` | server ロール（常駐の server） |
 | `PG_ADMIN_USER` / `PG_ADMIN_PASSWORD` | 管理ロール（`migrate.js`・`seed.js`・データ移行。**常駐の server の env には置かない**） |
 | `PG_POOL_MAX` | server のプールの上限（既定 5） |
-| `MYSQL_HOST` ほか | データ移行の読み取り元（§6。移行が済んだら外す） |
+| `MYSQL_HOST` ほか | データ移行の読み取り元（§6。後片付けで外した） |
 
 - libpq の標準の `PGHOST` などは使わない。node-postgres と psql が**暗黙に読む**ので、設定し忘れても別の値で繋がってしまう
 - ⚠ 今の `packages/database/src/index.ts` は未設定の変数を `?? 'localhost'` などの既定値で黙って埋める。Postgres 版では**本番で必須の変数が無ければ起動で落とす**
@@ -207,7 +209,7 @@ CHECK（`upgrade_entry_type_target_chk`・`catalog_alias_kind_target_chk`）。
 ### 6.1 方式
 
 🔒 **自前の TS スクリプトを本番イメージに同梱するエントリ**（`/app/migrate-from-mysql.js`）にする（seseraki・girls-side と同じ）。
-VPS の上で MySQL から読み、Postgres へ書く。そのイメージだけ MySQL のドライバを一時的に持つ（§9 の後片付けで外す）。
+VPS の上で MySQL から読み、Postgres へ書く。そのイメージだけ MySQL のドライバを一時的に持つ（§9 の後片付けで外した。コードは git の履歴に残る）。
 
 - 汎用の移行ツール（pgloader）は使わない。**日時の解釈を列ごとに自分のコードで握る**ため（§6.3。このリポジトリでは列によって読み方が違う）と、
   件数の照合・制約の検査を同じ工程に入れるため
@@ -304,9 +306,11 @@ girls-side の記録（§7.4）にならい、**追従を版の固定（pin）�
 
 ### 7.3 戻し方
 
-- 🔒 MySQL には書かないので、**前のイメージに戻せば元どおり動く**。env の `DB_HOST` / `MYSQL_*` は残してあるので、自動の切り戻しでもそのまま動く
+- 🔒 MySQL には書かないので、**前のイメージに戻せば元どおり動く**。env の `DB_HOST` / `MYSQL_*` を残している間は、自動の切り戻しでもそのまま動く。
+  ただし戻せるのは、その env と MySQL の DB が残っている間だけ（後片付けで所有者が消すまで。消した後は dump から MySQL を作り直さないと戻せない）
 - ⚠ **戻すと、切り替え後に Postgres へ書かれたデータは失われる**。戻すなら早いうちに判断する
-- 戻したあとにやり直すときは、Postgres の DATABASE を作り直して 7.1 の 2 から流す（§6.1 の「空でなければ中止」に当たるため）
+- 戻したあとにやり直すときは、Postgres の DATABASE を作り直して 7.1 の 2 から流す（§6.1 の「空でなければ中止」に当たるため）。
+  移行エントリは後片付けで外したので、切り替えたときのイメージ `ghcr.io/daiius/highscore-must-fall-server:sha-75b369136a3a72988d098b0be923669864ceae7b` の `/app/migrate-from-mysql.js` を使う（MySQL の DB と `MYSQL_*` が残っていることが前提）
 - **1 週間ほど普段どおり動いて問題がなければ、MySQL の DB を消す**（dump は手元に残す）
 
 ## 8. dev とテスト
@@ -314,7 +318,7 @@ girls-side の記録（§7.4）にならい、**追従を版の固定（pin）�
 ### 8.1 dev
 
 - compose の `db` を Postgres 18（`postgres:18-alpine`・新しい volume `pg-data`）にする。初回は `pnpm db:provision` → `pnpm db:migrate` → `pnpm db:seed`
-- MySQL の頃の volume（`db-data`）は消さずに残す。データ移行の練習（§9 の 3）の間だけ、旧 MySQL を `db-mysql`（その volume・server は使わない・profile `mysql` なので `pnpm dev` では起動しない）として並べる。後片付け（§9 の 5）で外す
+- MySQL の頃の volume（`db-data`）は消さずに残す。データ移行の練習（§9 の 3）の間だけ、旧 MySQL を `db-mysql`（その volume・server は使わない・profile `mysql` なので `pnpm dev` では起動しない）として並べた。後片付け（§9 の 5）で外した（手元の volume `db-data` は compose から外れただけなので、要らなければ `docker volume rm` で消す）
 - dev のデータは**本番と同じ移行スクリプト**で dev の MySQL から移す（本番の練習を兼ねる。dev の MySQL も `TZ=Asia/Tokyo` なので §6.3 の混在も同じ形で再現する）
 - DB をホストに publish しない、という今の方針は Postgres でも保つ
 - 本番の手順（[`.claude-personal/`] の運用メモ・`db-seed.sh` などのトンネル経由の手順）は、移行に合わせて所有者の手元で書き換える
@@ -356,7 +360,7 @@ provision → migrate → 移行の dry-run → apply → 二重実行 → seed 
 2. **移行本体**: schema・クエリ・ロックと再試行・provision・dev の compose・CI・実 DB テストの土台・0000（トリガーを手で足す）・MySQL の 2 世代の削除。**切り替えまでマージしない**（§7）
 3. **データ移行エントリ**（§6）。2 の上に積む。dev で練習する。**切り替えまでマージしない**
 4. 本番の切り替え（§7。PR ではなく作業）。ここで 2 と 3 をマージする
-5. **後片付け**（切り替えの 1 週間後）: 移行エントリと MySQL のドライバ（`mysql2`）・dev の `db-mysql`・本番の env の `DB_HOST` / `MYSQL_*` を外す。
+5. **後片付け**（予定は切り替えの 1 週間後だった。リポジトリ側は所有者の判断で 2026-12-06 に前倒しで済ませた。やり直しの手順は §7.3）: 移行エントリと MySQL のドライバ（`mysql2`）・dev の `db-mysql`・本番の env の `DB_HOST` / `MYSQL_*` を外す。
    ほかの章（[02](./02-architecture.md)・[03](./03-data-model.md) など）の MySQL の記述は 2 で書き換える。
    AGENTS.md と `.claude/rules/database.md` に足した「足すだけ・先に流す」の例外（本章 §7 への参照）もここで消す（本番の DB が MySQL のあいだだけ正しいため）
 

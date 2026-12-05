@@ -36,4 +36,4 @@ Utopia Must Fall のプレイ結果（スコア / アップグレード取得履
 6. [06-analysis.md](./06-analysis.md) — 分析機能
 7. [07-roadmap.md](./07-roadmap.md) — フェーズ分け
 8. [08-catalog-lifecycle.md](./08-catalog-lifecycle.md) — カタログの verify 手続き / 孤児掃除 / 管理 UI のスコープ
-9. [09-postgres.md](./09-postgres.md) — MySQL → Postgres 18 への移行（2026-12-05 に切り替え済み。後片付けが残る）
+9. [09-postgres.md](./09-postgres.md) — MySQL → Postgres 18 への移行（2026-12-05 に切り替え済み）

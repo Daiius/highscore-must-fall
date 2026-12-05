@@ -34,26 +34,6 @@ services:
       retries: 3
       start_period: 5s
 
-  # 旧 MySQL（MySQL の頃の volume db-data をそのまま読む）。データ移行の練習（prd/09 §6）だけで使い、
-  # server は使わない。profile mysql なので `pnpm dev` では起動しない。後片付け（prd/09 §9 の 5）で外す。
-  db-mysql:
-    image: mysql:8.4
-    profiles: [mysql]
-    environment:
-      TZ: "Asia/Tokyo"
-    env_file:
-      - .env.database
-    volumes:
-      - db-data:/var/lib/mysql
-    cap_add:
-      - SYS_NICE
-    healthcheck:
-      test: mysql -u $$MYSQL_USER -p$$MYSQL_PASSWORD $$MYSQL_DATABASE -e "select 1;"
-      interval: 5s
-      timeout: 20s
-      retries: 3
-      start_period: 5s
-
   # 開発用の S3 互換ストレージ（BlobStore の s3 アダプタ検証用。本番は Cloudflare R2）。prd/02 §7。
   # server からは http://seaweedfs:8333 で到達する（ホストへのポート公開はしない）。
   seaweedfs:
@@ -151,6 +131,5 @@ services:
 
 volumes:
   pg-data:
-  db-data: # 旧 MySQL（db-mysql。prd/09 §8.1。後片付けで外す）
   blob-data: # BlobStore local 実装のフォールバック用（開発既定は seaweedfs）
   seaweed-data:
