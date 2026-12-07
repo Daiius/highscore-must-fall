@@ -286,7 +286,7 @@ server（§9.4）と同じ道に乗せる。**状態: 有効（2026-11-20 に有
 - 値は**イメージのビルド引数**（`GIT_COMMIT` / `BUILD_TIME` / `GIT_DIRTY`）を `Dockerfile.prod` の最終ステージで
   `ENV` に入れたもの（`.dockerignore` が `.git` を除くので、イメージの中では git から取れない）。
   dev（`Dockerfile.dev` と compose）は渡さないので `unknown`。
-- **`build-push-server.yml` が渡す**（コミットは `github.sha`・日時は UTC・`dirty` は `false`）。イメージには
+- **`build-push-server.yml` が渡す**（コミットは作ったコミット（ふつうは `github.sha`。main を選んだ手動起動では §9.4 の T）・日時は UTC・`dirty` は `false`）。イメージには
   `sha-<40 桁の SHA>` のタグが付く。手元でビルドするときは `--build-arg` を自分で付ける（付けなければ `unknown`）。
 - web（静的配信）の版は、配信される `/version.json`（同じ形。Actions で作ったイメージのものだけが持つ。§9.2.1）。
 
@@ -315,6 +315,12 @@ server（§9.4）と同じ道に乗せる。**状態: 有効（2026-11-20 に有
     古い回の再実行でも `latest` は戻らず、待っていた回が取り消されても、生き残った回がより新しい main で同じ突き合わせをする。
     ビルドの job は並んで走ってよい（同じコミットの重複だけ直列）。main 以外の枝の回では、この job は走らない
   - `paths` の一覧は workflow の起動条件の 1 か所だけにあり、job「promote」は main の先頭のそれを読む
+- main を選んだ手動起動（workflow_dispatch）は、main の先頭ではなく T を checkout して作り、T の `sha-<40 桁>` のタグを付け直す（`GIT_COMMIT` も T）。
+  ベースイメージ（`node:24-trixie-slim`・distroless の `nodejs24`。どちらも浮動のタグ）だけを新しくして作り直すための起動で、Node.js のセキュリティリリースのときに
+  所有者のデプロイの仕組みが起動する。main の先頭を作っても job「promote」は T のタグを先に見るので、本番に届かない。
+  作り直すと T のタグのダイジェストが変わるので、job「promote」が `latest` を動かし、本番が入れ替わる（中身が同じでも `BUILD_TIME` が変わるので入れ替わる）。
+  T は job「promote」と同じ求め方（main の先頭の workflow の印の間の `paths`）。作ったコミットは実行の Summary に出る。
+  main 以外の枝の手動起動は今までどおり、その枝の先頭を作る。
 - 🔒 **順序を守るのは、マージする人とエージェント。** 仕組みの側にマイグレーションで止める関所は無い。
   - マイグレーション・環境変数の追加・手作業の後処理を伴う PR は、マージの前に所有者と段取りを決める。エージェントは勝手にマージしない。
   - マイグレーションは**古い server でも動く形（足すだけ）**にし、**先に本番へ流してからマージする**（§9.1。
