@@ -18,7 +18,7 @@ catalog:
   hono: ^4.13.16
   "@hono/node-server": ^2.1.6
   "@hono/zod-validator": ^0.8.0
-  better-auth: ^1.7.12
+  better-auth: ^1.7.16
   # 画像のサニタイズ（EXIF 除去・実フォーマット検証・寸法取得。prd/04 §7）。
   sharp: ^0.35.5
   # BlobStore の S3 互換アダプタ（本番 R2 / 開発 SeaweedFS。prd/02 §7）。
